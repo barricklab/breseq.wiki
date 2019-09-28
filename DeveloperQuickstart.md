@@ -1,5 +1,3 @@
-# Developer Quickstart
-
 ## Developing _breseq_ modules
 You are creating a Python or R package that operates on the output of _breseq_ runs. These tools may require the installation of other programs (e.g., Circos, de novo assemblers).
 
