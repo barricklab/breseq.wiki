@@ -13,3 +13,12 @@ You are coding in C++ to change the core `breseq` and/or `gdtools` commands.
 You should familiarize yourself with how _breseq_ works and its output files by completing these activities that can be found in the _breseq_ documentation:
 1. [Test Drive](http://barricklab.org/twiki/pub/Lab/ToolsBacterialGenomeResequencing/documentation/test_drive.html)
 2. Tutorials: [Clonal Samples](http://barricklab.org/twiki/pub/Lab/ToolsBacterialGenomeResequencing/documentation/tutorial_clones.html) | [Mixed Populations](http://barricklab.org/twiki/pub/Lab/ToolsBacterialGenomeResequencing/documentation/tutorial_populations.html)
+
+## Contributing code
+
+We welcome your contributions! You can check out suggested [coding projects](https://github.com/barricklab/breseq/issues?q=is%3Aissue+is%3Aopen+label%3Acoding-project) or [https://github.com/barricklab/breseq/issues](look for bugs to fix). Please comment on these if you are working on them so that we can avoid duplicating efforts and provide guidance.
+
+To contribute your code, you should:
+1. [Fork the _breseq_ repository](https://help.github.com/en/articles/fork-a-repo)
+2. Work on your code, create tests for the code, have others try out the code... 
+2. [Submit a pull request to the _breseq_ repository so that it can be integrated into the project](https://help.github.com/en/articles/creating-a-pull-request-from-a-fork)
