@@ -3,6 +3,10 @@ You are creating a Python or R package that operates on the output of _breseq_ r
 
 1. Install _breseq_ as shown below for developers or you can download the most recent [release version](https://github.com/barricklab/breseq/releases) and install it via [these instructions](http://barricklab.org/twiki/pub/Lab/ToolsBacterialGenomeResequencing/documentation/installation.html).
 
+### Developing Python modules
+
+If you are developing code that reads in `genomediff` files output by _breseq_, then we recommend that you use the [`genomediff` Python module](https://github.com/biosustain/genomediff-python) for this purpose rather than re-inventing the wheel. If you need to update the functionality, we maintain a [fork here](https://github.com/barricklab/genomediff-python).
+
 ## Developing _breseq_ core code
 You are coding in C++ to change the core `breseq` and/or `gdtools` commands.
 
