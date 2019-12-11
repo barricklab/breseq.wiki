@@ -5,7 +5,7 @@ You are creating a Python or R package that operates on the output of _breseq_ r
 
 ### Developing Python modules
 
-If you are developing code that reads in `genomediff` files output by _breseq_, then we recommend that you use the [`genomediff` Python module](https://github.com/biosustain/genomediff-python) for this purpose rather than re-inventing the wheel. If you need to update the functionality, we maintain a [fork here](https://github.com/barricklab/genomediff-python).
+If you are developing code that reads in `genomediff` files output by _breseq_, then we recommend that you use the [`genomediff` Python module](https://github.com/barricklab/genomediff-python) for this purpose rather than re-inventing the wheel. If you need to update the functionality of the `genomediff` parser package, we maintain a [fork here](https://github.com/biosustain/genomediff-python).
 
 ## Developing _breseq_ core code
 You are coding in C++ to change the core `breseq` and/or `gdtools` commands.
