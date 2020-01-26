@@ -5,6 +5,7 @@ This Wiki provides instructions to get set up for contributing to **_breseq_ dev
 [[Developer Quickstart|DeveloperQuickstart]] 
   
 **Developer Information**
+   * [[Code of Conduct]]
    * [Build Status (via Travis CI)](https://travis-ci.com/barricklab/breseq) 
    * [List of Proposed Coding Projects](https://github.com/barricklab/breseq/labels/coding-project)
 
