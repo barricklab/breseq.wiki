@@ -8,6 +8,8 @@ This Wiki provides instructions to get set up for contributing to **_breseq_ dev
    * [[Code of Conduct]]
    * [Build Status (via Travis CI)](https://travis-ci.com/barricklab/breseq) 
    * [List of Proposed Coding Projects](https://github.com/barricklab/breseq/labels/coding-project)
+   * [[Coding Style Guide]]
+
 
 **In-Progress Coding Projects**
   * [Add Interactivity to HTML output](https://github.com/barricklab/breseq/issues/211) [Core:HTML/Javascript/C++]
