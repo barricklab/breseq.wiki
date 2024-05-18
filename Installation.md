@@ -2,7 +2,10 @@ _breseq_ is a command line tool implemented in C++ and base R. It is compatible 
 
 If you are not comfortable with running commands in a terminal, it is also possible to install and use _breseq_ on the web-based [Galaxy platform](https://usegalaxy.org) (See [Installing on Galaxy](#installing-on-galaxy)).
 
-# Recommended Method: Install _breseq_ using Conda
+> [!NOTE]
+> If you are a developer (working on the _breseq_ source code, you'll want to head here to the [[Developer]] page to set up your _breseq_ install so that you can compile from the GitHub source code.
+
+# Recommended: Install using Conda
 
 [![image](https://img.shields.io/badge/install%20with-bioconda-brightgreen.svg?style=flat)](https://bioconda.github.io/recipes/breseq/README.html)
 
@@ -10,12 +13,12 @@ The recommended installation method is to use the [Conda package manager](https:
 programs it requires. Make sure you have [Bioconda](https://bioconda.github.io/) set up, then follow the
 directions for the [breseq package](https://bioconda.github.io/recipes/breseq/README.html).
 
-# Self Install Methods
+# FDo-It-Yourself Methods
 
 The most recent _breseq_ binary distributions and source code packages are available for download from
 [GitHub](https://github.com/barricklab/breseq/releases). The instructions in the following sections explain how to first install the programs _breseq_ needs to run and then _breseq_ itself. You can use any of the three options shown for installing executables.
 
-## Install External Dependencies
+## For All DIY Methods: Install External Dependencies
 
 _breseq_ requires these software programs to be installed on your system:
 
@@ -32,31 +35,31 @@ To install each dependency, visit the respective web pages linked above and foll
 >[!WARNING]  
 >The output of _breseq_ may vary (usually only slightly) depending on your version of bowtie2. When reporting results in a publication you should always state the version of AND the version of that you used to ensure reproducibility! The current recommended bowtie2 version is shown in a warning at the beginning of a run if you are using a different one.
 
-## Method 1. Binary Download
+## DIY Method 1. Binary Download
 
 Linux and MacOSX packages with precompiled binaries (executables) are available for download. 
 
 >[!NOTE]
->These executables may not be compatible with all operating systems/versions. If they don't function, try the next install method.
+>These executables may not be compatible with all operating systems/versions. If they don't function, try DIY Method 2.
 
 You should be able to immediately run _breseq_ from within the unarchived directory of the download.
 
 For example, run this command to get _breseq_ help:
 
 ``` bash
-$ bin/breseq
+bin/breseq
 ```
 
 You may also run this command to test the _breseq_ install:
 
 ``` bash
-$ ./run_tests.sh
+./run_tests.sh
 ```
 
 >[!NOTE]
 >If you relocate the executable files in the `bin` directory, then you must also relocate the files in the `share` directory to the same location relative to the binaries (e.g., `bin/../share/breseq`).
 
-## Method 2. Source Code Download
+## DIY Method 2. Source Code Download
 
 _breseq_ installation from the source code requires some basic familiarity with UNIX commands and environments.
 
@@ -90,10 +93,10 @@ This is the most robust way to compile and install _breseq_ if you do not have a
 Open a terminal window and change directory to the root of the source distribution. Then, run these commands:
 
 ``` bash
-$ ./configure --prefix=${PWD}
-$ make
-$ make test
-$ make install
+./configure --prefix=${PWD}
+make
+make test
+make install
 ```
 
 After installation, if you want to be able to call _breseq_ commands without specifying the entire path to them, you will need to add the newly created "bin" directory within the source to your $PATH.
@@ -101,7 +104,7 @@ After installation, if you want to be able to call _breseq_ commands without spe
 For a `bash` shell you can usually use a command like this:
 
 ``` bash
-$ echo "export PATH=\$PATH:${PWD}/bin" >> ~/.bashrc
+echo "export PATH=\$PATH:${PWD}/bin" >> ~/.bashrc
 ```
 
 But the exact way to do this may depend on your system. Once you open a new terminal window so that it registers this change to your `$PATH`, you should be able to invoke commands.
@@ -111,10 +114,10 @@ But the exact way to do this may depend on your system. Once you open a new term
 We'll assume that you've chosen to install in `/mnt/home/me/local`. Open a terminal window and change directory to the root of the source distribution. Then, run these commands:
 
 ``` bash
-$ ./configure --prefix=/mnt/home/me/local
-$ make
-$ make test
-$ make install
+./configure --prefix=/mnt/home/me/local
+make
+make test
+make install
 ```
 
 This will create a usual UNIX grouping of program directories (with sub-directories like `bin`, `lib`, `man`, etc).
@@ -124,16 +127,16 @@ After installation, if you want to be able to call _breseq_ commands without spe
 For a `bash` shell you can usually use a command like this:
 
 ``` bash
-$ echo "export PATH=\$PATH:/mnt/home/me/local/bin" >> ~/.bashrc
+echo "export PATH=\$PATH:/mnt/home/me/local/bin" >> ~/.bashrc
 ```
 
 But the exact way to do this may depend on your system. You may also want to similarly update your `$MANPATH`, `$CPPFLAGS`, `$LD_FLAGS`, etc. Now you should be able to invoke commands once you open a new terminal window.
 
-## Method 3. GitHub source code
+## DIY Method 3. GitHub source code
 
-If you are working with a development version of cloned from the [GitHub code repository](https://github.com/barricklab/breseq), then you will need to run some additional commands and have other tools installed on your system in order to get it to compile or work with the XCode project.
+If you are working with the latest source code cloned from the [GitHub code repository](https://github.com/barricklab/breseq), then you will need to have other tools and libraries installed on your system in order to get it to compile at the command line or through the included XCode project.
 
-These requirements and commands are detailed in the DEVELOPER text file located in the main directory of the source code.
+See the [[Developer]] documentation for instructions.
 
 # Installing on Windows (using WSL)
 
