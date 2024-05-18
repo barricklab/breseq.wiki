@@ -1,7 +1,7 @@
 This part of the Wiki provides instructions to get set up for contributing to **_breseq_ development** and a roadmap for ongoing coding projects.
 
 **Developer Information**
-   * [[Developer Quickstart|DeveloperQuickstart]]
+   * [[Developer Quickstart|Developer-Quickstart]]
    * [[Code of Conduct]]
    * [List of Proposed Coding Projects](https://github.com/barricklab/breseq/labels/coding-project)
    * [[Coding Style Guide]]
