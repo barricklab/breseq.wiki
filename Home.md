@@ -2,7 +2,7 @@ Welcome to the _breseq_ wiki!
 
 Quick Start
 * [[Installation]]
-* [[Test-Drive]]
+* [Test Drive][Test-Drive]
 
 More Options
 * [[Usage-breseq]]
