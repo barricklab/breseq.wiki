@@ -120,30 +120,21 @@ analysis!
 
 </div>
 
-What is the **-j** option doing?
+What is the `-j` option doing?
 
-<div class="container toggle">
-
-<div class="container header">
-
-**Click on the triangle to reveal the answer**
-
-</div>
-
-<div class="container text">
+<details>
+  <summary>Click on the triangle to reveal the answer</summary>
 
 You can show the most commonly used \_[breseq]() options by calling it
 with no arguments, and you can show all options by adding the **-h**
 flag.
-
-</div>
 
 ``` bash
 $ breseq
 $ breseq -h
 ```
 
-</div>
+</details>
 
 # 3. Open \_[breseq]() output
 
