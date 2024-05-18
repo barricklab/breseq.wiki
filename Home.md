@@ -6,7 +6,7 @@ Quick Start
 
 More Options
 * [Usage: _breseq_](Usage-breseq)
-* [Usage: _gstools](Usage-gdtools)
+* [Usage: _gdtools_](Usage-gdtools)
 
 More Information
 * [GenomeDiff File Format](GenomeDiff-File-Format])
