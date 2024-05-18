@@ -2,24 +2,24 @@ Welcome to the _breseq_ wiki!
 
 Quick Start
 * [[Installation]]
-* [Test Drive][Test-Drive]
+* [Test Drive](Test-Drive)
 
 More Options
-* [[Usage-breseq]]
-* [[Usage-gdtools]]
+* [Usage: _breseq_](Usage-breseq)
+* [Usage: _gstools](Usage-gdtools)
 
 More Information
-* [[GenomeDiff-File-Format]]
-* [[Reference-Sequence-File-Format]]
+* [GenomeDiff File Format](GenomeDiff-File-Format])
+* [Reference Sequence File Formats](Reference-Sequence-File-Formats)
 * [[Output]]
 * [[Methods]]
 * [[Bibliography]]
 * [[FAQ]]
 
 More Examples
-* [[Tutorial-Clones]]
-* [[Tutorial-Populations]]
-* [[Tutorial-Clones]]
+* [Tutorial: Clones](Tutorial-Clones)
+* [Tutorial: Populations](Tutorial-Populations)
+* [Tutorial: Barcoded/Targeted](Tutorial-Barcoded-Targeted)
 
 Contribute
 * [[Developer]]
