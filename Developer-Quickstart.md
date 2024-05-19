@@ -11,7 +11,7 @@ If you are developing code that reads in `genomediff` files output by _breseq_, 
 You are coding in C++ to change the core `breseq` and/or `gdtools` commands.
 
 1. You must clone the [GitHub repository](https://github.com/barricklab/breseq). (Do not download a release version.)
-1. Follow the instructions in the [`DEVELOPER` text file](https://github.com/barricklab/breseq/blob/master/DEVELOPER) in the main directory of the repository.
+1. Follow the [Developer Installation](Developer-Installatio) instructions.
 
 ## All developers
 You should familiarize yourself with how _breseq_ works and its output files by completing these activities that can be found in the _breseq_ documentation:
