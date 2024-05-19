@@ -2,6 +2,7 @@ This part of the Wiki provides instructions to get set up for contributing to **
 
 **Developer Information**
    * [[Developer Quickstart|Developer-Quickstart]]
+   * [[Developer Installation|Developer-Installation]]
    * [[Code of Conduct]]
    * [List of Proposed Coding Projects](https://github.com/barricklab/breseq/labels/coding-project)
    * [[Coding Style Guide]]
