@@ -13,7 +13,7 @@ The recommended installation method is to use the [Conda package manager](https:
 programs it requires. Make sure you have [Bioconda](https://bioconda.github.io/) set up, then follow the
 directions for the [breseq package](https://bioconda.github.io/recipes/breseq/README.html).
 
-# FDo-It-Yourself Methods
+# Do-It-Yourself Methods
 
 The most recent _breseq_ binary distributions and source code packages are available for download from
 [GitHub](https://github.com/barricklab/breseq/releases). The instructions in the following sections explain how to first install the programs _breseq_ needs to run and then _breseq_ itself. You can use any of the three options shown for installing executables.
