@@ -4,7 +4,7 @@ _breseq_ produces two types of output:
 
    This is the main output most users will interact with! This output is formatted to make it easy for you to peruse mutation lists and click on links to check the evidence that was used to make these predictions.
 
-1. Data Files (`<output>//data` subdirectory)
+1. Data Files (`<output>/data` subdirectory)
 
    additional output files are meant to be machine-readable so they can be used as input into other analysis commands or programs, including the _gdtools_ utility that is .
 
