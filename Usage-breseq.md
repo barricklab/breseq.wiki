@@ -52,8 +52,7 @@ data. Important: no indel mutations will be called in homopolymer
 repeats of 4 or more bases with this option.
 
 > [!TIP]
-> For a complete list of options, please see the command line help (by
-running `breseq -h` option).
+> For a complete list of options (including many advanced options), please show the full command line help by running `breseq -h` or `breseq --help`.
 
 ## Utility subcommands
 
