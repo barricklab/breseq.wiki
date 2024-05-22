@@ -20,6 +20,7 @@ More Examples
 * [Tutorial: Clones](Tutorial-Clones)
 * [Tutorial: Populations](Tutorial-Populations)
 * [Tutorial: Barcoded/Targeted](Tutorial-Barcoded-Targeted)
+* [Tutorial: Curation](Tutorial-Curation)
 
 Contribute
 * [[Developer]]
