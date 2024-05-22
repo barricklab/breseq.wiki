@@ -4,6 +4,12 @@ Follow the _breseq_ [installation instructions](Installation). Most likely, you'
 
 ## Download tutorial data
 
+Make a new directory for this analysis and change into it:
+```
+mkdir breseq_run
+cd breseq_run
+```
+
 FASTQ files: (Use the private Box link until data is public)
 
 Reference genome for the LTEE ancestor strain REL606: 
