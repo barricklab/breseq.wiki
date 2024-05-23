@@ -9,7 +9,7 @@ More Options
 * [Usage: _gdtools_](Usage-gdtools)
 
 More Information
-* [GenomeDiff File Format](GenomeDiff-File-Format])
+* [GenomeDiff File Format](GenomeDiff-File-Format)
 * [Reference Sequence File Formats](Reference-Sequence-File-Formats)
 * [[Output]]
 * [[Methods]]
