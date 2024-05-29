@@ -105,3 +105,6 @@ We can generate a second set of GenomeDiff files in which they are removed by ru
 gdtools SUBTRACT -o evolved_with_no_transposon_deletions.gd evolved.gd ADP1-ISx.gd
 ```
 
+In the [next section](Tutorial-Curation-Validation), we'll cover the last part of the curation cycle.
+
+
