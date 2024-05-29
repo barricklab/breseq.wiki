@@ -24,7 +24,7 @@ wget https://raw.githubusercontent.com/barricklab/LTEE/7da91974eafac0c5a8f903ae5
 
 ## Run _breseq_
 
-Run _breseq_ command:
+Run the _breseq_ command:
 ```bash
 breseq -j 8 -l 80 -o output -r REL606.gbk read_file_1.fastq.gz read_file_1.fastq.gz
 ```
