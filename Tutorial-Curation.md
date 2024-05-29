@@ -7,7 +7,7 @@ This tutorial also introduces [_brefito_](https://github.com/barricklab/brefito)
 We'll examine resequencing data from clonal isolates that have evolved for 75,000 generations in the [Long-Term Evolution Experiment with _E. coli_](https://the-ltee.org).
 
 1. [Running _breseq_](Tutorial-Curation-Running-breseq)
-1. [Exploring aligned reads](Tutorial-Curation-Exploring-Aligned-Reads)
 1. [Editing GenomeDiff files](Tutorial-Curation-Editing-GenomeDiff-Files)
 1. [Validating your predictions](Tutorial-Curation-Validation)
+1. [Exploring aligned reads](Tutorial-Curation-Exploring-Aligned-Reads)
 1. [Automating the curation cycle using _brefito_](Tutorial-Curation-Automating)
