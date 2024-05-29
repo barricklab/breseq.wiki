@@ -1,3 +1,5 @@
+[[Home]]
+
 Quick Start
 * [[Installation]]
 * [Test Drive](Test-Drive)
