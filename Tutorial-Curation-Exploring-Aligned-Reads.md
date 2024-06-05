@@ -6,11 +6,11 @@ The curation cycle begins with examining the HTML output of _breseq_ and trying 
 
 The `run/data` folder includes full information about how reads were aligned to the reference genome in `BAM` format and a version of the reference genome that has been converted to `GFF3` format. You can use these files to further explore the aligned reads, which can be helpful when resolving certain types of mutations or unexpected discrepancies between samples in the presence/absence of a specific mutation.
 
-## _breseq_ utility commands
+## _breseq_ utility subcommands
 
 You'll generally want to run these commands from a directory that includes the `data` folder output by _breseq_ within it. This saves you from having to specify the paths to the `BAM` and `GFF3` files.
 
-The first command creates an HTML alignment of reads overlapping the specified coordinates. Run it with no arguments to se the help.
+The first _breseq_ utility subcommand creates an HTML alignment of reads overlapping the specified coordinates. Run it with no arguments to se the help.
 
 ```bash
 breseq bam2aln
@@ -20,7 +20,7 @@ Let's examine data from this clone: A+6_75000_gen_LTC-0000023. There's a margina
 
 ```bash
 cd [directory containing data folder output by breseq run]
-breseq REL606:2058711-2058711
+breseq bam2aln REL606:2058711-2058711
 ```
 
 The format is `seq_id:start-end`. 
@@ -29,7 +29,7 @@ In this case `REL606` is the sequence id (seq_id) for the chromosome of _E. coli
 
 You don't want start and end to be very different for this command, as the number of reads can become very large that overlap a large region.
 
-The second gdtools utility command creates coverage plot of reads overlapping the specified coordinates. Run it with no arguments to see the help.
+The second _breseq_ utility subcommand creates coverage plot of reads overlapping the specified coordinates. Run it with no arguments to see the help.
 
 ```bash
 breseq bam2cov
