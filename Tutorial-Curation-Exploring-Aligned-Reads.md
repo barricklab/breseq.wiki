@@ -38,7 +38,7 @@ breseq bam2cov
 Again, let's examine data from this clone: A+6_75000_gen_LTC-0000023. There's something going on with an unassigned junction near position 240,527 in the _yafT_ gene. Let's check out the coverage.
 
 ```bash
-breseq bam2cov REL606:240527-240527
+breseq bam2cov REL606:238527-242527
 ```
 
 ## Using IGV
