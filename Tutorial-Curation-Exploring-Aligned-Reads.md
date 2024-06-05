@@ -10,19 +10,36 @@ The `run/data` folder includes full information about how reads were aligned to 
 
 You'll generally want to run these commands from a directory that includes the `data` folder output by _breseq_ within it. This saves you from having to specify the paths to the `BAM` and `GFF3` files.
 
-The first command creates an HTML alignment of reads overlapping the specified coordinates.
+The first command creates an HTML alignment of reads overlapping the specified coordinates. Run it with no arguments to se the help.
 
 ```bash
 breseq bam2aln
 ```
-REL606 is the sequence id (seq_id) for the chromosome of _E. coli_ in our input reference sequence file. If you are unsure what the `seq_id` is for your reference genome (or a contig or plasmid), open up the GFF3 file and look at it.
+
+Let's examine data from this clone: A+6_75000_gen_LTC-0000023. There's a marginal prediction of a 70.3% mutation at position 2,058,711 in the _wcaI_ gene. Is it real? Let's look at reads overlapping just this position.
 
 ```bash
-breseq bam2cov REL606:
+cd [directory containing data folder output by breseq run]
+breseq REL606:2058711-2058711
 ```
-The default format is....
 
-To dive into the data in ways that _breseq_ didn't output for you, a few utility commands are useful, and sometimes you may want to 
+The format is `seq_id:start-end`. 
+
+In this case `REL606` is the sequence id (seq_id) for the chromosome of _E. coli_ in our input reference sequence file. If you are unsure what the `seq_id` is for your reference genome (or a contig or plasmid), open up the GFF3 file and look at it.
+
+You don't want start and end to be very different for this command, as the number of reads can become very large that overlap a large region.
+
+The second gdtools utility command creates coverage plot of reads overlapping the specified coordinates. Run it with no arguments to see the help.
+
+```bash
+breseq bam2cov
+```
+
+Again, let's examine data from this clone: A+6_75000_gen_LTC-0000023. There's something going on with an unassigned junction near position 240,527 in the _yafT_ gene. Let's check out the coverage.
+
+```bash
+breseq bam2cov REL606:240527-240527
+```
 
 ## Using IGV
 
