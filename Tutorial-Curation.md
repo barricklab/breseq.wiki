@@ -4,7 +4,7 @@ In this tutorial, we'll cover how you can curate the GenomeDiff files output by 
 
 This tutorial also introduces [_brefito_](https://github.com/barricklab/brefito), a set of Snakemake pipelines that can be used to automate these and other analysis steps. Additionally, it covers several utility commands — for analyzing read alignments in more depth, comparing mutations across samples, constructing mutant genomes, and creating phylogenetic trees — that are useful for checking whether your curated mutation files are 100% correct and consistent.
 
-We'll examine resequencing data from clonal isolates that have evolved for 75,000 generations in the [Long-Term Evolution Experiment with _E. coli_](https://the-ltee.org).
+We'll examine resequencing data from clonal isolates that have evolved for 75,000 generations in the [Long-Term Evolution Experiment with _E. coli_ (LTEE)](https://the-ltee.org).
 
 1. [Running _breseq_](Tutorial-Curation-Running-breseq)
 1. [Editing GenomeDiff files](Tutorial-Curation-Editing-GenomeDiff-Files)
