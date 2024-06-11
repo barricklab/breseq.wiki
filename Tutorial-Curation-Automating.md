@@ -76,24 +76,21 @@ If you get an error, most likely there is something wrong with your paths! Check
 Now, running _breseq_ on all samples is as simple as running this command:
 
 ```bash
-brefito predict-mutations-breseq
+brefito predict-mutations-breseq --config BRESEQ_OPTIONS="-l 80"
 ```
+The part after `BRESEQ_OPTIONS` gets sent to every _breseq_ command, so this limits the nominal coverage read-depth to 80x. (We have a lot of reads for these samples, so it will take a long time to run and a lot of disk space if you don't do this without any real gain in detecting mutations.) If you wanted to also use polymorphism mode, you could add `-p` inside of the double quotes.
 
-The output will be in `breseq-references` (_breseq_ run against the files in the `references` directory)
+>[!CAUTION]
+> You should not pass the `-j` option for controlling how many threads _breseq_ uses in this way. The number of threads to use is specified by the Snakemake workflow in a different way.
+
+The final output will be in `breseq-references` (_breseq_ run against the files in the `references` directory). 
+
+>[!NOTE]
+> Notice that a new directory called `illumina-reads-trimmed` is also created because this workflow first trims the reads. If you ever want to _just_ trim the reads, there are different _brefito_ sub-workflows you can use called `trim-illumina-reads` and `trim-nanopore-reads`. You can see all of the workflows by running `brefito --help`.
 
 _brefito_ divides up the _breseq_ output into `data`, `gd`, and `html` subdirectories by sample, so that it is easy to grab just the pieces you need. One thing that is nice about the `gd` output directory is that instead of having to rename the `output.gd` from each _breseq_ run to `SAMPLE.gd` when you are curating them, _brefito_ already does this for you.
 
 If something goes wrong, check the logs in the `log` subdirectory. This is where the output you would normally see going to the terminal is piped (because it would get confusing to have it jumbled together from many _breseq_ runs happening simultaneously).
-
-If you want to globally change the options for _breseq_ you can pass arguments.
-
-```bash
-brefito predict-mutations-breseq --config BRESEQ_OPTIONS="-p -l 80"
-```
-This makes _breseq_ use polymorphism mode and limit the nominal coverage read-depth to 80x. 
-
->[!CAUTION]
-> You should not pass the `-j` option for controlling how many threads _breseq_ uses in this way. The number of threads to use is specified by the Snakemake workflow in a different way.
 
 >[!NOTE]
 > In the future, we plan to add a say of changing _breseq_ options on a per-sample basis. For now, you should set up different _brefito_ analysis folders for using different options.
