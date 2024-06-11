@@ -18,11 +18,18 @@ The first _breseq_ utility subcommand creates an HTML alignment of reads overlap
 breseq bam2aln
 ```
 
-Let's examine data from this clone: A+6_75000_gen_LTC-0000023. There's a marginal prediction of a 70.3% mutation at position 2,058,711 in the _wcaI_ gene. Is it real? Let's look at reads overlapping just this position.
+Let's examine data from this clone: A+6_75000_gen_LTC-0000023. 
 
+The `marginal.html` output file only links to the top 20 (by freqency) RA alignment items, but you'll find many more in the GenomeDiff file. For example, there is this one:
+```
+RA	3447	.	REL606	1552822	0	A	C	bias_e_value=990441	bias_p_value=0.213927	consensus_score=180.6	fisher_strand_p_value=1	frequency=1	ks_quality_p_value=0.0547945	major_base=C	major_cov=29/40	major_frequency=9.452e-01	minor_base=A	minor_cov=2/2	new_cov=29/40	polymorphism_frequency=9.452e-01	polymorphism_score=4.5	prediction=consensus	ref_cov=2/2	total_cov=31/42
+```
+
+We can use `bam2aln` to create an alignment of reads overlapping this position (or any other).
+
+Run this command from within the directory containing the _breseq_ `data` output folder for this run.
 ```bash
-cd [directory containing data folder output by breseq run]
-breseq bam2aln REL606:2058711-2058711
+breseq bam2aln REL606:1552822-1552822
 ```
 
 The format is `seq_id:start-end`. 
