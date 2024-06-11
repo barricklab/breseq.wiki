@@ -61,7 +61,7 @@ If you had single-end reads, you would specify just `illumina` or `illumina-SE` 
 >_brefito_ takes care of running the right programs to trim different types of reads and setting _breseq_ options to be appropriate. Usually, its default settings should work, but if you want more control, see the [_brefito_ workflow descriptions](https://github.com/barricklab/brefito/wiki/Workflows) for how you can pass setting to specific programs that are run as part of a pipeline.
 
 You could test whether your `data.csv` is set up correctly by running the _brefito_ command that downloads and copies the input files to its particular locations (Remember to activate your _brefito_ conda environment to run this command!)
-```
+```bash
 brefito download-data --resources connections=4
 ```
 >[!NOTE]
