@@ -126,13 +126,13 @@ Edit these GenomeDiff files as described in other parts of this tutorial to cura
 When you are ready to check the mutation lists you annotated in your curated GenomeDiff files, it's always good to first quickly check their syntax with this command.
 
 ```bash
-brefito validate-genomediff-gdtools
+brefito validate-genome-diff-gdtools
 ```
-The output will be placed in `genomediff-validate`. 
+The output will be placed in `genome-diffs-validate`. 
 
 You can open each individual text file, or view them all at once by typing this command:
 ```bash
-cat genomediff-validate/*
+cat genome-diffs-validate/*
 ```
 
 Then, you can generate the mutated genomes with this command.
