@@ -103,6 +103,7 @@ For example, this
 ```bash
 brefito compare-mutations-breseq
 ```
+This creates a file `breseq-references/compare_1.html` with the output. If you had sets of samples with different reference sequences, you would have more output files with names ending 2, 3, 4, etc., for each set of samples that shared the same reference sequences.
 
 >[!NOTE]
 > If you know you want this final output, you can actually run this command FIRST, and _brefito_ will also run all of the required _breseq_ , read trimming, downloading, etc., steps it needs to get to this output!
@@ -111,17 +112,30 @@ This command will generate tiled and summary coverage plots for all samples.
 ```bash
 brefito coverage-plots-breseq
 ```
+The output for each sample is under `breseq-references/cov`.
 
 ## Curating the GenomeDiff files 
 
 Copy the `breseq-references/gd` directory to a new `genome-diffs`.
 ```bash
-cp -breseq-references/gd genome-diffs
+cp -r breseq-references/gd genome-diffs
 ```
 
 Edit these GenomeDiff files as described in other parts of this tutorial to curate their mutation lists.
 
-When you are ready to check your curated GenomeDiff files, you can generate the mutated genomes with this command.
+When you are ready to check the mutation lists you annotated in your curated GenomeDiff files, it's always good to first quickly check their syntax with this command.
+
+```bash
+brefito validate-genomediff-gdtools
+```
+The output will be placed in `genomediff-validate`. 
+
+You can open each individual text file, or view them all at once by typing this command:
+```bash
+cat genomediff-validate/*
+```
+
+Then, you can generate the mutated genomes with this command.
 
 ```bash
 brefito mutate-genomes-gdtools
@@ -131,7 +145,7 @@ This will create an output directory called `mutants` with the mutated reference
 Then, re-run _breseq_ against these mutant genomes using this command.
 
 ```bash
-brefito predict-mutations-breseq-mutants
+brefito predict-mutations-breseq-mutants --config BRESEQ_OPTIONS="-l 80"
 ```
 
 >[!NOTE]
