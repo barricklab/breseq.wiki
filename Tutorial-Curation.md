@@ -10,5 +10,5 @@ We'll examine resequencing data from clonal isolates that have evolved for 75,00
 1. [Editing GenomeDiff files](Tutorial-Curation-Editing-GenomeDiff-Files)
 1. [Validating your predictions](Tutorial-Curation-Validation)
 1. [Exploring aligned reads](Tutorial-Curation-Exploring-Aligned-Reads)
-1. [Common curation cases](Tutorial-Curation-Common-Cases)
 1. [Automating the curation cycle using _brefito_](Tutorial-Curation-Automating)
+1. [Common curation cases](Tutorial-Curation-Common-Cases)
