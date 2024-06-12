@@ -30,4 +30,4 @@ If you still have unassigned evidence, your work is not done. See the next secti
 > [!NOTE]
 > Be careful interpreting the output from a run against a hypothetical genome. All of the coordinates of genes and other features will be shifted if any deletions, insertions, or substitutions are being applied.
 
-In the [next section](Tutorial-Curation-Exploring-Aligned-Reads), we'll cover some utility tools that we can used to help us understand unassigned coverage by generating additional plots and read alignments.
+**Next:** [Exploring aligned reads](Tutorial-Curation-Exploring-Aligned-Reads)
