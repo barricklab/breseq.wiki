@@ -52,11 +52,17 @@ The second _breseq_ utility subcommand creates coverage plot of reads overlappin
 breseq bam2cov
 ```
 
-Again, let's examine data from this clone: A+6_75000_gen_LTC-0000023. There's something going on with an unassigned junction near position 240,527 in the _yafT_ gene. Let's check out the coverage.
+Again, let's examine data from this clone: A+6_75000_gen_Clone_B_LTC-0000023. There's something going on with an unassigned junction near position 240,527 in the _yafT_ gene. Let's check out the coverage.
 
 ```bash
 breseq bam2cov REL606:238527-242527
 ```
+
+[[Tutorial_Curation_BAM2COV_REL606_238527-242527.png]]
+
+The red line shows coverage of reads that map multiple places in the reference genome equally well. The blue lines are for places where reads uniquely align to this region. What we can see is that there is actually a deletion here, but it was missed by _breseq_ because the coverage doesn't quite go to zero. Fortunately, the unassigned junction tells us how to connect things (and is what is leading to the sharp cliff on the left side), so we can curate the results to correctly annotate the deletion.
+
+If you examine the results for  A+6_75000_gen_Clone_A_LTC-0000024, which also has the same mutation, it is called fully by _breseq_ in that sample.
 
 There is also a handy "tiling" mode for `bam2cov` which outputs zoomed in coverage files. Scanning through these can help you notice types of mutations that may not be detected automatically by _breseq_ and require curation. Currently, this includes duplications/amplifications that are caused by recombination between elements that are longer than the reaad length (commonly IS-element copies).
 
