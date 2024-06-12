@@ -39,7 +39,7 @@ In this case `REL606` is the sequence id (seq_id) for the chromosome of _E. coli
 Here's a small preview of the output.
 [[images/Tutorial_Curation_BAM2ALN_REL606_1701543-1701543_preview.png]]
 
-Click [here](Tutorial_Curation_BAM2ALN_REL606_1701543-1701543.png) to see the full-size image.
+Click [here](images/Tutorial_Curation_BAM2ALN_REL606_1701543-1701543.png) to see the full-size image.
 
 >[!WARNING]
 >You don't want start and end to be very different for this command, as the number of reads can become very large that overlap a large region. There is a `--max-reads` setting that is only 200 by default that you can adjust upwards if you get a message that only 200/N reads are shown and want to see more.
