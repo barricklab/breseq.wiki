@@ -51,6 +51,4 @@ The underlying information displayed in the HTML file is contained in the Genome
 
 The [GenomeDiff File Format](GenomeDiff-File-Format) page in the manual describes what you are seeing.
 
-Next, we'll give some advice on editing and working with GenomeDiff files.
-
-[Tutorial: Curation - Editing GenomeDiff Files](Tutorial-Curation-Editing-GenomeDiff-Files)
+**Next:** [Editing GenomeDiff Files](Tutorial-Curation-Editing-GenomeDiff-Files)
