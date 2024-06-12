@@ -36,7 +36,7 @@ The format is `seq_id:start-end`.
 
 In this case `REL606` is the sequence id (seq_id) for the chromosome of _E. coli_ in our input reference sequence file. If you are unsure what the `seq_id` is for your reference genome (or a contig or plasmid), open up the GFF3 file and look at it.
 
-Here's a small preview of the output.
+Here's a small preview of the output in the file `REL606:1701543-1701543.png`:
 [[images/Tutorial_Curation_BAM2ALN_REL606_1701543-1701543_preview.png]]
 
 Click [here](images/Tutorial_Curation_BAM2ALN_REL606_1701543-1701543.png) to see the full-size image.
@@ -58,7 +58,8 @@ Again, let's examine data from this clone: A+6_75000_gen_Clone_B_LTC-0000023. Th
 breseq bam2cov REL606:238527-242527
 ```
 
-[[Tutorial_Curation_BAM2COV_REL606_238527-242527.png]]
+Here's the output in the file `REL606:238527-242527.png`:
+[[images/Tutorial_Curation_BAM2COV_REL606_238527-242527.png]]
 
 The red line shows coverage of reads that map multiple places in the reference genome equally well. The blue lines are for places where reads uniquely align to this region. What we can see is that there is actually a deletion here, but it was missed by _breseq_ because the coverage doesn't quite go to zero. Fortunately, the unassigned junction tells us how to connect things (and is what is leading to the sharp cliff on the left side), so we can curate the results to correctly annotate the deletion.
 
@@ -82,14 +83,4 @@ To keep the scales the same across all the plots, you can use an additional `-s`
 The Integrative Genomics Viewer (IGV) allows you to view aligned reads interactively (you can scroll around and change how they are displayed. Any _breseq_ run creates the files you need to load to do this in the `data` folder.
 
 See the [relevant section of the _breseq_ manual](Output#viewing-output--aligned-reads-in-the-igv) to learn how!
-
-## Some common cases
-
-### IS element insertion plus adjacent IS
-
-### Gene conversions of rRNA operons or other repeats
-
-### Duplications/Amplifications
-
-The full [GenomeDiff File Format specification](GenomeDiff-File-Format)
 
