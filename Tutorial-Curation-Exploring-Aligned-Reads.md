@@ -84,3 +84,5 @@ The Integrative Genomics Viewer (IGV) allows you to view aligned reads interacti
 
 See the [relevant section of the _breseq_ manual](Output#viewing-output--aligned-reads-in-the-igv) to learn how!
 
+**Next:** [Automating the curation cycle using _brefito_](Tutorial-Curation-Automating)
+
