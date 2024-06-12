@@ -36,7 +36,13 @@ The format is `seq_id:start-end`.
 
 In this case `REL606` is the sequence id (seq_id) for the chromosome of _E. coli_ in our input reference sequence file. If you are unsure what the `seq_id` is for your reference genome (or a contig or plasmid), open up the GFF3 file and look at it.
 
-You don't want start and end to be very different for this command, as the number of reads can become very large that overlap a large region.
+Here's a small preview of the output.
+[[images/Tutorial_Curation_BAM2ALN_REL606_1701543-1701543_preview.png]]
+
+Click [here](Tutorial_Curation_BAM2ALN_REL606_1701543-1701543.png) to see the full-size image.
+
+>[!WARNING]
+>You don't want start and end to be very different for this command, as the number of reads can become very large that overlap a large region. There is a `--max-reads` setting that is only 200 by default that you can adjust upwards if you get a message that only 200/N reads are shown and want to see more.
 
 ### `breseq bam2cov`
 
