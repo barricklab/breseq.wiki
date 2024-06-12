@@ -151,3 +151,5 @@ brefito predict-mutations-breseq-mutants --config BRESEQ_OPTIONS="-l 80"
 >[!NOTE]
 > `predict-mutations-breseq` and some other workflows that use reference sequences in the `references` directory by default can be switched over to using other directories of reference files with this `predict-mutations-breseq-*` syntax. Here `*` is `mutants`, but you could create your own directory called whatever and substitute it here.
 
+**Next:** [Common curation cases](Tutorial-Curation-Common-Cases)
+
