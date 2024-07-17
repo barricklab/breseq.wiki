@@ -1,46 +1,26 @@
----
-title: "Tutorial: Clonal Samples (Consensus Mode)"
----
+# Tutorial: Clonal Samples (Consensus Mode)
 
 This tutorial expands on the `test-drive`. You will analyze mutations in
 the genomes of multiple clones isolated from population Ara-3 of the
 Lenski long-term evolution experiment (LTEE). A complex mutation is
 present in these samples that was necessary for evolution of the aerobic
 citrate utilization trait (Cit+). In addition to some tips on
-\_[breseq]() usage and examples of interpreting more complex mutations
+_breseq_ usage and examples of interpreting more complex mutations
 in the output, this tutorial also introduces functionality in the
-\_[gdtools]() utility command that can be used to compare and analyze
+_gdtools utility command that can be used to compare and analyze
 mutations in an entire set of evolved genomes.
 
-<div class="note">
+> [!NOTE]
+> This tutorial was created for the EMBO Practical Course **Measuring
+> intra-species diversity using high-throughput sequencing** held 27–31
+> July 2015 in Oeiras, Portugal.
 
-<div class="title">
+> [!WARNING]
+>If you encounter any _breseq_ or _gdtools_ errors or crashes in
+>running this tutorial, please [report issues on
+>GitHub](https://github.com/barricklab/breseq/issues).
 
-Note
-
-</div>
-
-This tutorial was created for the EMBO Practical Course **Measuring
-intra-species diversity using high-throughput sequencing** held 27–31
-July 2015 in Oeiras, Portugal.
-
-</div>
-
-<div class="warning">
-
-<div class="title">
-
-Warning
-
-</div>
-
-If you encounter any \_[breseq]() or \_[gdtools]() errors or crashes in
-running this tutorial, please [report issues on
-GitHub](https://github.com/barricklab/breseq/issues).
-
-</div>
-
-# 1. Download data files
+## 1. Download data files
 
 First, create a directory called `tutorial_clonal`:
 
@@ -49,20 +29,20 @@ $ mkdir tutorial_clones
 $ cd tutorial_clones
 ```
 
-## Reference sequence
+### Reference sequence
 
-\_[breseq]() prefers the reference sequence in
+_breseq_ prefers the reference sequence in
 [Genbank](https://www.ncbi.nlm.nih.gov/Sitemap/samplerecord.html) or
 [GFF3](http://gmod.org/wiki/GFF) format. In this example, the reference
 sequence is *Escherichia coli* B strain REL606. The Genbank (Refseq)
-accession number is: **NC_012967**. For this tutorial, we are going to
+accession number is: `NC_012967`. For this tutorial, we are going to
 use an updated version of this file that contains richer gene annotation
 information than the version available from NCBI.
 
 -   [Download REL606.gbk via this
     link](https://barricklab.org/release/breseq_tutorial/REL606.gbk.gz)
 
-## Read files
+### Read files
 
 In this tutorial, we're going to use Illumina genome re-sequencing data
 from *E. coli* strains that evolved for up to 40,000 generations in
@@ -82,7 +62,7 @@ directly to the download page for that clone).
 | [SRR098034](https://www.ebi.ac.uk/ena/data/view/SRR098034) | ZDB83  | Cit+ clone isolated at generation 34,000 |
 
 Download the FASTQ files for your chosen sample into your
-**tutorial_clones** directory.
+`tutorial_clones` directory.
 
 These particular clonal isolates were chosen to illustrate particular
 aspects of interpreting <span class="title-ref">breseq</span> output. If
@@ -90,9 +70,9 @@ you would like to investigate data corresponding to any of the 29
 sequenced genomes from this population described in [\[Blount2011\]]()
 check out [SRP004752](https://www.ebi.ac.uk/ena/data/view/SRP004752).
 
-# 2. Run \_[breseq]()
+## 2. Run _breseq_
 
-Check to be sure that you have changed into the **tutorial_clones**
+Check to be sure that you have changed into the `tutorial_clones`
 directory, that you have all of the input files, and that you have
 decompressed these files.
 
@@ -103,63 +83,43 @@ and FASTQ file names as appropriate):
 $ breseq -l 60 -j 8 -o ZDB83_output -r REL606.gbk SRR098034.fastq
 ```
 
-<div class="note">
-
-<div class="title">
-
-Note
-
-</div>
-
-We are using the **-l 60** option to limit the amount of read data that
-we use to a nominal coverage of 60-fold to speed up this \_[breseq]()
-run. Generally, setting this option to somewhere in the range of 80 to
-120 is recommended. In our experience, using more read data than that is
-usually not helpful for analyzing clonal samples. It just slows down the
-analysis!
-
-</div>
+> [!NOTE]
+> We are using the `-l 60` option to limit the amount of read data that
+> we use to a nominal coverage of 60-fold to speed up this _breseq_
+> run. Generally, setting this option to somewhere in the range of 80 to
+> 120 is recommended. In our experience, using more read data than that is
+> usually not helpful for analyzing clonal samples. It just slows down the
+> analysis!
 
 What is the `-j` option doing?
 
 <details>
   <summary>Click on the triangle to reveal the answer</summary>
 
-You can show the most commonly used \_[breseq]() options by calling it
-with no arguments, and you can show all options by adding the **-h**
+You can show the most commonly used _breseq_ options by calling it
+with no arguments, and you can show all options by adding the `-h`
 flag.
 
 ``` bash
 $ breseq
 $ breseq -h
 ```
-
 </details>
 
-# 3. Open \_[breseq]() output
+## 3. Open _breseq_ output
 
 Using a web browser, open the file `index.html` in the output directory.
 This file contains tables describing the predicted mutations and also
 evidence that may indicate that there are other mutations that
-\_[breseq]() could not resolve into precise genetic changes that you
+_breseq_ could not resolve into precise genetic changes that you
 should further examine. The tables in this HTML file are more fully
-described in the `output-format` section of the \_[breseq]() manual.
+described in the `output-format` section of the _breseq_ manual.
 
-<div class="note">
-
-<div class="title">
-
-Note
-
-</div>
-
-If you run into problems generating the \_[breseq]() output and would
-like to continue this tutorial, please [download pre-generated results
-for
-ZDB83](https://barricklab.org/release/breseq_tutorial/ZDB83_output.tgz)
-(created using <span class="title-ref">breseq</span> version 0.26.1).
-
-</div>
+> [!NOTE]
+> If you run into problems generating the _breseq_ output and would
+> like to continue this tutorial, please [download pre-generated results
+> for ZDB83](https://barricklab.org/release/breseq_tutorial/ZDB83_output.tgz)
+> (created using _breseq_ version 0.26.1).
 
 Now, browse the upper table in the results of **Mutation predictions**.
 Click on **RA**, **JC**, and **MC** links to view the evidence <span
@@ -174,32 +134,13 @@ Consider these questions:
     **annotation** column). What are the red and blue lines on the
     coverage graphs?
 
-<div class="container toggle">
-
-<div class="container header">
-
-**Click for an example of an IS-mediated MC evidence item**
-
-</div>
-
-<div class="container text">
-
+<details>
+  <summary>Click for an example of an IS-mediated MC evidence item</summary>
 ![](images/ZDB83.waaT.IS-mediated-deletion.png)
+</details>
 
-</div>
-
-</div>
-
-<div class="container toggle">
-
-<div class="container header">
-
-**Click to reveal the answers**
-
-</div>
-
-<div class="container text">
-
+<details>
+<summary>Click to reveal the answers</summary>
 Blue lines are coverage from uniquely mapped reads. Red lines indicate
 coverage from reads that map equally well to genomic repeat regions that
 also exist elsewhere in the genome. You should see red coverage on one
@@ -208,10 +149,7 @@ these transposons occur in mutliple identical copies around the genome.
 The read length is too short to tell which copy a read came from if it
 maps to the middle of these elements. They are hich have lengths of
 around 1000-1500 base pairs).
-
-</div>
-
-</div>
+</details>
 
 Next, scroll down to the **Unnassigned...** tables that are near the
 bottom of the page. Click on a few of these evidence items and examine
@@ -224,32 +162,13 @@ work a few examples.
     or *rrl* gene. Examine the read coverage graph. What is the most
     likely mutation here?
 
-<div class="container toggle">
-
-<div class="container header">
-
-**Click for an example rrlA MC image**
-
-</div>
-
-<div class="container text">
-
+<details>
+<summary>Click for an example rrlA MC image</summary>
 ![](images/ZDB83.rrlA.MC.png)
+</details>
 
-</div>
-
-</div>
-
-<div class="container toggle">
-
-<div class="container header">
-
-**Click to reveal possible answers**
-
-</div>
-
-<div class="container text">
-
+<details>
+<summary>Click to reveal possible answers</summary>
 These variants apparently missing small segments of uniquely mapped
 reads in a mostly repetitive region are most likely explained by
 non-allelic gene conversions. Recombination converts one copy of the
@@ -259,42 +178,20 @@ makes it appear that the sequence here was deleted, when it was just
 changed to mirror the other copy exactly. If you looked at the coverage
 of the other copy, then you would likely see correspondingly higher
 coverage at any unique segments.
-
-</div>
-
-</div>
+</details>
 
 3.  Can you find a situation where an observed **Unassigned missing
     coverage evidence** item also has junctions to new IS elements on
     each of its boundaries? What mutation event or events could explain
     this genetic variant?
 
-<div class="container toggle">
-
-<div class="container header">
-
-**Click for an example of an unassigned MC image of this kind**
-
-</div>
-
-<div class="container text">
-
+<details>
+<summary>Click for an example of an unassigned MC image of this kind</summary>
 ![](images/ZDB83.ECB02816-ECB02836.MC.png)
+</details>
 
-</div>
-
-</div>
-
-<div class="container toggle">
-
-<div class="container header">
-
-**Click to reveal possible answers**
-
-</div>
-
-<div class="container text">
-
+<details>
+<summary>Click to reveal possible answers</summary>
 In general, if you see sharp drops to zero of blue (unique) coverage on
 both margins of the deletion, then there will be two junctions to a
 transposable IS element, one for each side of the deletion. Thus, in the
@@ -314,31 +211,19 @@ the ones that correspond to two sides of a transposable element
 (IS\*150\* copy).
 
 ![](images/ZDB83.ECB02816-ECB02836.JC.png)
+</details>
 
-</div>
+> [!NOTE]
+> If you'd like to explore the mapped reads in more detail than is
+> possible by looking at the alignments and coverage graphs that
+> _breseq_ automatically generates, read the section of the manual on
+> `viewing-in-IGV`.
 
-</div>
+## 4. Resolving the Cit+ mutation
 
-<div class="note">
-
-<div class="title">
-
-Note
-
-</div>
-
-If you'd like to explore the mapped reads in more detail than is
-possible by looking at the alignments and coverage graphs that
-\_[breseq]() automatically generates, read the section of the manual on
-`viewing-in-IGV`.
-
-</div>
-
-# 4. Resolving the Cit+ mutation
-
-The mutation that caused the Cit+ phenotype encompasses the *citT* gene
+The mutation that caused the Cit+ phenotype encompasses the _citT_ gene
 (which encodes a citrate:succinate antiporter). It is detected as an
-**unassigned JC** evidence item in the \_[breseq]() results (found in a
+**unassigned JC** evidence item in the _breseq_ results (found in a
 table lower on the results page). It also leads to a change in coverage
 in this region of the genome. Your task now is to figure out what
 mutation or mutations gave rise to the evolved genome architecture.
@@ -348,7 +233,7 @@ ZDB83 as an example, but details of the evolved *citT* arrangement are
 different in each of the example genomes. Be sure to pay attention to
 what is actually happening in your results!
 
-## A. *rnk-citG* junction
+### A. *rnk-citG* junction
 
 Find the junction annotated as *rnk-citG* in the **Unassigned Junction**
 table. It should look something like this.
@@ -358,15 +243,8 @@ table. It should look something like this.
 What does this junction mean? What regions of the genome are juxtaposed
 in a way that they were not in the reference genome?
 
-<div class="container toggle">
-
-<div class="container header">
-
-**Click to see the answer**
-
-</div>
-
-<div class="container">
+<details>
+<summary>Click to see the answer</summary>
 
 The junction means that reads connect position 625889 (extending to
 higher coordinates) to position 628821 (extending to lower coordinates).
@@ -376,22 +254,20 @@ alignments across the junction. The image below also shows what the new
 arrangement would look like. It's evidence for a tandem head-to-tail
 amplification.
 
-</div>
-
 <figure>
 <img src="images/ZDB83.rnk-citG.JC.schematic.png" width="800" />
 </figure>
 
-</div>
+</details>
 
-## B. Zoomed-in coverage
+### B. Zoomed-in coverage
 
 If the region is duplicated (or amplified to even more copies) then
 there should also be an increase in the genomic coverage of this region.
-Use the **breseq BAM2COV** subcommand to create a zoomed-in view of this
+Use the `breseq BAM2COV` subcommand to create a zoomed-in view of this
 region to try to better discern its boundaries and copy number.
 Alternatively, you can navigate to this region of the genome by loading
-the \_[breseq]() output in IGV (as described above).
+the _breseq_ output in IGV (as described above).
 
 You can get the help by running this command:
 
@@ -399,8 +275,8 @@ You can get the help by running this command:
 $ breseq BAM2COV -h
 ```
 
-Here's an example of applying **BAM2COV** to one of these genomes (In
-this case, by running it from inside the \_[breseq]() output directory,
+Here's an example of applying `BAM2COV` to one of these genomes (In
+this case, by running it from inside the _breseq_ output directory,
 we can use a simpler version of the command that leaves off some options
 and has extra information available about the average coverage across
 the genome):
@@ -416,9 +292,9 @@ Here's an example of the corresponding output:
 <img src="images/ZDB83.rnk-citG.zoom-in.png" width="792" />
 </figure>
 
-## C. Add the amplification to the <span class="title-ref">GenomeDiff</span> file
+### C. Add the amplification to the <span class="title-ref">GenomeDiff</span> file
 
-files are text files output by \_[breseq]() that describe all of the
+files are text files output by _breseq_ that describe all of the
 mutations detected in a sample. (They're like "diff" files for code,
 describing just the small number of changes needed to "patch" a text
 file to create an updated version.) files contain similar information to
@@ -427,18 +303,18 @@ describing mutational events. They make it possible to (1) easily
 annotate structural variants such as transposon insertions and
 amplifications, (2) include gene annotation information, and (3) set the
 order with which to apply mutations, which is sometimes necessary to
-fully describe evolutionary data. The \_[gdtools]() command exists to
+fully describe evolutionary data. The _gdtools_ command exists to
 perform various functions on files, as we'll see in the next few
-sections (much like the **vcftools** command) .
+sections (much like the `vcftools` command) .
 
-Since \_[breseq]() could not resolve the *rnk-citG* amplification, this
+Since _breseq_ could not resolve the *rnk-citG* amplification, this
 very important mutation is not present in the output file, so it won't
 be included in downstream analysis steps unless you edit this file and
 add a description of the event to the output.
 
 To illustrate how to do this, make a copy of the file `output/output.gd`
-from the \_[breseq]() output directory for your run. Name it something
-like `ZDB83.gd` and keep it outside of the \_[breseq]() output folder.
+from the _breseq_ output directory for your run. Name it something
+like `ZDB83.gd` and keep it outside of the _breseq_ output folder.
 If you change your working directory back to `tutorial_clones`, then a
 command like this will manage that:
 
@@ -449,78 +325,58 @@ $ cp ZDB83_output/output/output.gd ZDB83.gd
 Open this file in a text editor to see how it represents mutations and
 other information that is in the HTML output files in a parsable format.
 Refer to `genomediff-usage` for a full description of the appendix of
-the \_[breseq]() manual for a full description of the file format.
+the _breseq_ manual for a full description of the file format.
 
-Let's add an **AMP** line describing the *rnk-citG* amplification to our
+Let's add an `AMP` line describing the *rnk-citG* amplification to our
 new `ZDB83.gd` file. You can add this line anywhere in the file.
 
-<div class="container toggle">
-
-<div class="container header">
-
-**Try to do this yourself. Here's a hint to get you started**
-
-</div>
-
-<div class="container">
+<details>
+<summary>Try to do this yourself. Here's a hint to get you started</summary>
 
 The line should start this way:
-
-</div>
 
 ``` text
 AMP   .   .   REL606  <insert additional columns here!>
 ```
 
-The *1st column* defines the type of mutation as an **AMP**. The *2nd
+The *1st column* defines the type of mutation as an `AMP`. The *2nd
 and 3rd columns* are IDs that don't have to be set for manually added
 mutations. They enable one to link mutations and evidence items that
-support them. Using a dot or period (**.**) just signifies that you are
+support them. Using a dot or period (`.`) just signifies that you are
 leaving them blank. The *4th column* is the **seq_id** identifying the
 reference sequence fragment on which the mutation is located. There's
-only one choice for this *E. coli* with a single chromosome: **REL606**.
+only one choice for this _E. coli_ with a single chromosome: `REL606`.
+</details>
 
-</div>
-
-<div class="container toggle">
-
-<div class="container header">
-
-**Here's the answer for ZDB83**
-
-</div>
+<details>
+<summary>Here's the answer for ZDB83</summary>
 
 ``` text
 AMP   .   .   REL606  625889  2933    4
 ```
-
-<div class="container">
 
 The *5th column* is the starting coordinate of the amplification
 (straight from the **JC** evidence). The *6th column* is the size of the
 amplification (calculated as 628821 - 625889 + 1 = 2933 in this case).
 The *7th column* is the new copy number of this region in the mutated
 genome (4 copies in this case).
+</details>
 
-</div>
-
-</div>
-
-You can run **gdtools VALIDATE** to check your syntax for errors. For
+You can run `gdtools VALIDATE` to check your syntax for errors. For
 example, using the command:
 
 ``` bash
 gdtools VALIDATE -r REL606.gbk ZDB83.gd
 ```
 
-# 5. Generating a mutated reference sequence
+## 5. Generating a mutated reference sequence
 
 If you manually edit files to resolve evidence into new mutations, it's
 best to check that you've described the mutations correctly in your
 curated file (with the right start positions, size, variant bases, etc).
 You can do this by simulating the mutant genome that you have described
 in the file and then re-querying the sequencing read data against it in
-a second \_[breseq]() pass. Ideally, no variants will be detected when
+a second _breseq_ pass. Ideally, no variants will be detected when
 you do this if your list of mutations is complete! It's also possible
 that mapping to this mutated reference genome will enable you to detect
 new variants – because reads that did not match the original genome
@@ -551,7 +407,7 @@ because there are now multiple copies.
 
 Note that coordinates of genes are shifted in the mutated reference
 genome due to mutations! If you want to find out where the *citT* gene
-copies are located to use **gdtools BAM2COV**, you can use this command
+copies are located to use `gdtools BAM2COV`, you can use this command
 to show the relevant lines of the GFF3 reference file:
 
 ``` bash
@@ -562,10 +418,10 @@ grep citT ZDB83.gff3
 
 At this point in the tutorial, you can branch off and explore multiple
 topics related to understanding genome evolution in this *E. coli*
-population. Normally, you would generate the "raw" \_[breseq]() output
+population. Normally, you would generate the "raw" _breseq_ output
 for all of the genomes in this population and curate these files to
 resolve unassigned evidence. This can be a very time-consuming process
-(the \_[breseq]() runs themselves, but especially getting all of the
+(the _breseq_ runs themselves, but especially getting all of the
 details correct for resolving the unassigned evidence).
 
 So, to get the most out of this tutorial in the shortest amount of time,
@@ -587,7 +443,7 @@ class="title-ref">breseq</span> output. First, unassigned evidence has
 been resolved into mutations by manually editing the <span
 class="title-ref">GenomeDiff</span> files. Second, additional metadata
 has been added in the header sections. This data can be used by the
-\_[gdtools]() utilities that will be demonstrated in these examples.
+_gdtools_ utilities that will be demonstrated in these examples.
 
 For example, the header of the file `Ara-3_34000gen_ZDB83.gd` looks like
 this:
@@ -600,11 +456,11 @@ this:
 #=CLONE  ZDB83
 ```
 
-## Example 1. Compare mutations in different genomes
+### Example 1. Compare mutations in different genomes
 
 You can generate a table that enables you to compare the
 presence/absence of the mutations in multiple genomes using the
-**gdtools COMPARE** command. Let's generate a comparison table including
+`gdtools COMPARE` command. Let's generate a comparison table including
 the 4 the genomes from generations 15,000 and earlier. Try to figure out
 how to do this from the help:
 
@@ -612,107 +468,64 @@ how to do this from the help:
 gdtools COMPARE -h
 ```
 
-<div class="container toggle">
-
-<div class="container header">
-
-**Here's an example command**
-
-</div>
+<details>
+<summary>Here's an example command</summary>
 
 ``` bash
 $ gdtools COMPARE -o ../compare.html -r ../REL606.gbk Ara-3_2000gen_REL1166A.gd Ara-3_5000gen_ZDB409.gd Ara-3_10000gen_ZDB429.gd Ara-3_15000gen_ZDB446.gd
 ```
+</details>
 
-</div>
-
-Answer these questions from the **gdtools COMPARE** output:
+Answer these questions from the `gdtools COMPARE` output:
 
 1.  In what order did mutations in these four genes occur in the
     population: *fis*, *hslU*, *mrdB*, *ybaL*?
 
-<div class="container toggle">
-
-<div class="container header">
-
-**Show the answer**
-
-</div>
-
-<div class="container text">
+<details>
+<summary>Show the answer</summary>
 
 *mrdB* (2000+ generations) \< *hslU* and *fis* (5000+ generations) \<
 *ybaL* (10000+ generations)
-
-</div>
-
-</div>
+</details>
 
 2.  Do you see any mutations that are off the main line of descent?
     (That is, they only appear in one or more early clones from a
     lineage that appears to have later gone extinct, like from 2,000 or
     5,000 generations.)
 
-<div class="container toggle">
-
-<div class="container header">
-
-**Show me some examples**
-
-</div>
-
-<div class="container text">
-
+<details>
+<summary>Show me some examples</summary>
 For example, mutations in the genes *eaeH*, *infB*, and *fadL*.
+</details>
 
-</div>
+### Example 2. Analyze rates and nature of genome evolution
 
-</div>
-
-## Example 2. Analyze rates and nature of genome evolution
-
-You can count the number of mutations in each genome using the **gdtools
-COUNT** command. Try to figure out how to run it from the help:
+You can count the number of mutations in each genome using the `gdtools
+COUNT` command. Try to figure out how to run it from the help:
 
 ``` bash
 $ gdtools COUNT -h
 ```
 
-<div class="note">
+>[!NOTE]
+> Save yourself some typing by putting `` `ls *.gd` `` in your command line for the GenomeDiff
+> arguments! The backticks run the enclosed command and insert the output
+> into your command line. This requires that you run the command from
+> inside the `curated_gd` folder.
 
-<div class="title">
-
-Note
-
-</div>
-
-Save yourself some typing by putting `` `ls *.gd ``<span
-class="title-ref"> in your command line for the \|GenomeDiff\|
-arguments! The backticks run the enclosed command and insert the output
-into your command line. This requires that you run the command from
-inside the </span><span class="title-ref">curated_gd</span>\` folder.
-
-</div>
-
-<div class="container toggle">
-
-<div class="container header">
-
-**Here's an example command**
-
-</div>
+<details>
+<summary>Here's an example command</summary>
 
 ``` bash
 $ gdtools COUNT -o ../count.csv -r ../REL606.gbk `ls *.gd`
 ```
-
-</div>
+</details>
 
 Open the comma-separated values (CSV) output file `count.csv` in a
-**spreadsheet program** or in **R**.
+_spreadsheet program_ or in _R_.
 
-Answer these questions by loading the **gdtools COMPARE** output into
-**R**. It's easiest if you change back into your main `tutorial_clones`
+Answer these questions by loading the `gdtools COMPARE` output into
+_R_. It's easiest if you change back into your main `tutorial_clones`
 directory first.
 
 ``` R
@@ -725,37 +538,20 @@ directory first.
     each genome (**total** column) versus the generation when it was
     isolated (**time** column).
 
-<div class="container toggle">
-
-<div class="container header">
-
-**Show R commands**
-
-</div>
-
+<details>
+<summary>Show R commands</summary>
 ``` R
 > plot(total ~ time, count)
 ```
+</details>
 
-<div class="container toggle">
-
-<div class="container header">
-
-Here's the key thing to notice in the graph
-
-</div>
-
-<div class="container text">
+<details>
+<summary>Here's the key thing to notice in the graph</summary>
 
 Some of the genomes from 36,000+ generations appear to have evolved an
 elevated mutation rate! They fall way above a line fit to the rest of
 the points.
-
-</div>
-
-</div>
-
-</div>
+</details>
 
 2.  There are 52 mutations in ZDB464, a clone isolated at 20,000
     generations. If we did a separate evolution experiment under
@@ -767,30 +563,15 @@ the points.
     spontaneous mutation rate? What is the P-value for rejecting the
     null hypothesis of the same rate?
 
-<div class="container toggle">
-
-<div class="container header">
-
-**Show a hint**
-
-</div>
-
-<div class="container text">
+<details>
+<summary>Show a hint</summary>
 
 This is count data, so you'll want to use a Poisson test. That's the
-`poisson.test` function in **R**.
+`poisson.test` function in _R_.
+</details>
 
-</div>
-
-</div>
-
-<div class="container toggle">
-
-<div class="container header">
-
-**Show the R commands**
-
-</div>
+<details>
+<summary>Show the R commands</summary>
 
 ``` R
 > poisson.test( c(52, 47), c(20000, 50000))
@@ -807,15 +588,10 @@ rate ratio
   2.03125
 ```
 
-<div class="container text">
-
 So, yes the rates differ significantly (P = 0.00019).
+</details>
 
-</div>
-
-</div>
-
-## Example 3. Analyze unique mutations for evidence of bias and selection
+### Example 3. Analyze unique mutations for evidence of bias and selection
 
 Often, we only want to examine unique mutations within a population.
 Many of the mutations observed in the 5,000 generation clone are also
@@ -827,7 +603,7 @@ the population, as two independent observation supporting a hypothesis.
 One mutational event should count as one observation, no matter how many
 genomes it appears in.
 
-To define the set of unique mutations, we can use the **gdtools UNION**
+To define the set of unique mutations, we can use the `gdtools UNION`
 command:
 
 ``` bash
@@ -840,64 +616,44 @@ or delete these three genomes from the `curated_gd` folder:
 `Ara-3_36000gen_ZDB96.gd`, `Ara-3_38000gen_ZDB107.gd`, and
 `Ara-3_40000gen_REL10979.gd`.
 
-<div class="container toggle">
 
-<div class="container header">
-
-**Show the gdtools command**
-
-</div>
+<details>
+<summary>Show the gdtools command</summary>
 
 ``` bash
 $ cd curated_gd
 $ gdtools UNION -o ../unique.gd `ls *.gd`
 ```
+</details>
 
-</div>
-
-This time, run the **gdtools COUNT** on just the one resulting
-`unique.gd` file. **Important:** Include the **-b** option. This
+This time, run the `gdtools COUNT` on just the one resulting
+`unique.gd` file. **Important:** Include the `-b` option. This
 provides additional output of the total number of synonymous and
 nonsynonymous mutations possible in the genome.
 
-<div class="container toggle">
-
-<div class="container header">
-
-**Show the answer**
-
-</div>
+<details>
+<summary>Show the answer</summary>
 
 ``` R
 $ cd ..
 $ gdtools COUNT -b -o unique.csv -r REL606.gbk unique.gd
 ```
+</details>
 
-</div>
-
-Now, load `unique.csv` into **R** to answer these questions:
+Now, load `unique.csv` into _R_ to answer these questions:
 
 1.  Is the spectrum of base substitutions observed (A:T to G:C, A:T to
     C:G, A:T to T:A, etc.) different from a null hypothesis that these
     rates are uniform (that all six possible changes are equally
     likely)?
 
-<div class="container toggle">
-
-<div class="container header">
-
-**Show a hint**
-
-</div>
-
-<div class="container text">
-
+<details>
+<summary>Show a hint</summary>
 We need to compare two models, one with the same rate for all six types
 of base substitutions and one in which there are different rates allowed
 for each base substitution. This is a hard one. Here are some of the
-tools you'll need to accomplish this in **R**:
-
-</div>
+tools you'll need to accomplish this in _R_:
+</details>
 
 ``` R
 > count = read.csv("unique.csv", header=T)
@@ -925,16 +681,8 @@ tools you'll need to accomplish this in **R**:
 > one.rate = glm(total ~ possible + 0, data=base.sub, family=poisson())
 ```
 
-</div>
-
-<div class="container toggle">
-
-<div class="container header">
-
-**Show the rest of the answer**
-
-</div>
-
+<details>
+<summary>Show the rest of the answer</summary>
 ``` R
 # Fit the six rate model, use glm()
 > six.rate = glm(total ~ possible + type + 0, data=base.sub, family=poisson())
@@ -953,48 +701,26 @@ Model 2: total ~ possible + type + 0
 Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 ```
 
-<div class="container text">
 
 Therefore, the six rate model fits significantly better (P = 5.4E-8) ,
 so we can reject the hypothesis that the rates of all six types of base
 pair substitutions are the same in this data set.
+</details>
 
-</div>
-
-<div class="warning">
-
-<div class="title">
-
-Warning
-
-</div>
-
-Be careful how you interpret these results! These are the rates at which
-mutations accumulate in the genomes **after they are filtered by
-selection**. They almost certainly do not represent the underlying rates
-at which new spontaneous mutations appear in the genomes of new cells in
-the population, which could be higher or lower.
-
-</div>
-
-</div>
+> [!WARN]
+> Be careful how you interpret these results! These are the rates at which
+> mutations accumulate in the genomes _after they are filtered by
+> selection_. They almost certainly do not represent the underlying rates
+> at which new spontaneous mutations appear in the genomes of new cells in
+> the population, which could be higher or lower.
 
 2.  Is there evidence of positive selection in the base substitutions
     that are observed in the evolving population (dN/dS \> 1)?
 
-<div class="container toggle">
-
-<div class="container header">
-
-**Show a hint**
-
-</div>
-
-<div class="container text">
+<details>
+<summary>Show a hint</summary>
 
 The observed dN/dS ratio can be calculated as:
-
-</div>
 
 ``` R
 > count = read.csv("unique.csv", header=T)
@@ -1005,8 +731,6 @@ The observed dN/dS ratio can be calculated as:
 [1] 4.133333
 ```
 
-<div class="container text">
-
 However, you need to calculate the expected dN/dS ratio to see if this
 is elevated with respect to chance. This requires an assumption about
 the base change spectrum. Why? There is a much higher chance that a G:C
@@ -1014,24 +738,12 @@ to A:T mutation will be nonsynonymous than a G:C to T:A mutation, for
 example. So we need to sum over the number of possible synonymous and
 nonsynonymous mutations given a spectrum of base substitutions. For
 simplicity, let's assume a 2:1 transition:transition ratio.
+</details>
 
-</div>
-
-</div>
-
-<div class="container toggle">
-
-<div class="container header">
-
-**Show the next hint**
-
-</div>
-
-<div class="container text">
+<details>
+<summary>Show the next hint</summary>
 
 Here's one way to calculate the expectation for dN/dS:
-
-</div>
 
 ``` R
 > base.substitutions = c("AT.GC", "AT.CG", "AT.TA", "CG.TA", "CG.AT", "CG.GC")
@@ -1050,23 +762,14 @@ Here's one way to calculate the expectation for dN/dS:
 [1] 2.320187
 ```
 
-<div class="container text">
-
 You still need to calculate whether the observed dN/dS ratio (4.13) is
 significantly greater than the expected ratio (2.32). To do this, use
-**binom.test()**.
+`binom.test()`.
 
-</div>
+</details>
 
-</div>
-
-<div class="container toggle">
-
-<div class="container header">
-
-**Show the answer**
-
-</div>
+<details>
+<summary>Show the answer</summary>
 
 ``` R
 > binom.test(c(dN, dS), p = dN.expect/(dN.expect + dS.expect))
@@ -1083,8 +786,6 @@ probability of success
              0.8051948
 ```
 
-<div class="container text">
-
 So the dN/dS ratio is marginally significantly different from expected
 with our assumed base mutation spectrum (P = 0.046).
 
@@ -1093,8 +794,6 @@ base change spectrum is represented by the observed base changes
 (essentially a randomization test that keeps the base changes equal and
 shuffles them to random protein-coding positons in the genome). The code
 to do this is as follows:
-
-</div>
 
 ``` R
 > base.substitutions = c("AT.GC", "AT.CG", "AT.TA", "CG.TA", "CG.AT", "CG.GC")
@@ -1133,24 +832,19 @@ probability of success
              0.8051948
 ```
 
-<div class="container text">
-
 As you can see, the dN/dS ratio is not significantly different from
 expected by this test. This is a very stringent test because positive
 selection (favoring an elevated dN/dS ratio) should actually alter the
 observed base spectrum from the underlying mutational spectrum. It will
 tend to favor transversions over transitions, because they are more
 likely to change the encoded amino acid.
+</details>
 
-</div>
+### Example 4. Build a phylogenetic tree of population Ara-3
 
-</div>
-
-## Example 4. Build a phylogenetic tree of population Ara-3
-
-You can use **gdtools COMPARE** and the [Phylip
+You can use `gdtools COMPARE` and the [Phylip
 package](https://evolution.genetics.washington.edu/phylip.html) program
-**dnapars** to create a maximum parsimony phylogenetic tree files.
+`dnapars` to create a maximum parsimony phylogenetic tree files.
 
 At first, let's just use a subset of the genomes through 30,000
 generations. Move the others out of the `curated_gd` folder. We'll keep
@@ -1158,29 +852,23 @@ the ancestral genome with no mutations (REL606) to use as the outgroup
 in rooting this tree.
 
 See if you can figure out how to make a Phylip format output file from
-**gdtools COMPARE**:
+`gdtools COMPARE`:
 
 ``` bash
 gdtools COMPARE -h
 ```
 
-<div class="container toggle">
-
-<div class="container header">
-
-**Show example code**
-
-</div>
+<details>
+<summary>Show example code</summary>
 
 ``` bash
 $ cd curated_gd
 $ gdtools COMPARE -f phylip -o ../infile -r ../REL606.gbk `ls *.gd`
 ```
+</details>
 
-</div>
-
-Examine the output file from **gdtools COMPARE** in a text editor. It
-consists of **phylip** input shown as nucleotides with a column for
+Examine the output file from `gdtools COMPARE` in a text editor. It
+consists of _phylip_ input shown as nucleotides with a column for
 every unique mutation observed in the population. For SNPs, the actual
 nucleotides in the respective genome are shown in the column. For other
 mutations, an 'A' is used for the ancestral state, and a 'T' is used for
@@ -1190,13 +878,13 @@ was deleted in another genome, making the the state of that allele
 ambiguous. This 'N' state can also occur when there were not enough
 reads in a sequencing sample to call mutations in this region.
 
-This file is suitable for use as an **infile** to the phylip **dnapars**
-command. You can run **dnapars** at the command-line using a locally
-installed version of Phylip or run it on the web [via Mobyle
+This file is suitable for use as an `infile` to the _phylip_ `dnapars`
+command. You can run `dnapars` at the command-line using a locally
+installed version of _phylip_ or run it on the web [via Mobyle
 @Pasteur](https://mobyle.pasteur.fr/cgi-bin/portal.py#forms::dnapars).
-Use the default **dnapars** program parameters.
+Use the default _dnapars_ program parameters.
 
-Now you can visualize the **outree** file (which is in [Newick
+Now you can visualize the `outree` file (which is in [Newick
 format](https://en.wikipedia.org/wiki/Newick_format)) via many different
 tools. Here are a couple that enable online viewing within a web
 browser:
@@ -1217,19 +905,10 @@ Ara-3.tre](https://barricklab.org/release/breseq_tutorial/Ara-3.tre)
 As a further exercise, you can try constructing a tree using all of the
 genomes from this population.
 
-<div class="note">
-
-<div class="title">
-
-Note
-
-</div>
-
-If you have **phylip** installed at the command line, you can also
-experiment with using **gdtools PHYLOGENY** to directly create a tree
-with the full names of each sample included.
-
-</div>
+> [!NOTE]
+> If you have _phylip_ installed at the command line, you can also
+> experiment with using `gdtools PHYLOGENY` to directly create a tree
+> with the full names of each sample included.
 
 What if we wanted to find the mutations that happened on a particular
 branch in the phylogenetic tree? We might want to know candidate
@@ -1237,7 +916,7 @@ mutations that could be responsible for a change in the phenotype, for
 example.
 
 To do this, we can use our phylogenetic tree as a guide for
-\_[gdtools]() set operations. For example, let's find out what mutations
+_gdtools_ set operations. For example, let's find out what mutations
 occurred on the branch highlighted in the figure above in red.
 
 Use these commands:
@@ -1247,13 +926,8 @@ $ gdtools SUBTRACT -h
 $ gdtools INTERSECT -h
 ```
 
-<div class="container toggle">
-
-<div class="container header">
-
-**Here's an example of how**
-
-</div>
+<details>
+<summary>Here's an example of how</summary>
 
 ``` bash
 $ cd curated_gd
@@ -1263,11 +937,6 @@ $ cd ..
 $ gdtools COMPARE -r REL606.gbk -o branch.html branch.gd
 ```
 
-<div class="container text">
-
-You can open **branch.html** in a web browser to see an annotated list
+You can open `branch.html` in a web browser to see an annotated list
 of the 10 mutations along this branch.
-
-</div>
-
-</div>
+</details>
