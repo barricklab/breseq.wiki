@@ -7,7 +7,7 @@ present in these samples that was necessary for evolution of the aerobic
 citrate utilization trait (Cit+). In addition to some tips on
 _breseq_ usage and examples of interpreting more complex mutations
 in the output, this tutorial also introduces functionality in the
-_gdtools utility command that can be used to compare and analyze
+_gdtools_ utility command that can be used to compare and analyze
 mutations in an entire set of evolved genomes.
 
 > [!NOTE]
