@@ -428,7 +428,7 @@ to show the relevant lines of the GFF3 reference file:
 grep citT ZDB83.gff3
 ```
 
-# 6. Characterizing genetic diversity and genome evolution
+## 6. Characterizing genetic diversity and genome evolution
 
 At this point in the tutorial, you can branch off and explore multiple
 topics related to understanding genome evolution in this *E. coli*
