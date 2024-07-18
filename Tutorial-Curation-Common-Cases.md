@@ -25,7 +25,7 @@ IS element and one **MC** item that indicates the region between the correspondi
 reference positions where the IS elements inserted has been deleted in the sample.
 
 How do we annote these events in the GenomeDiff file so that we can generate the resulting
-AND properly count the number of IS element insertion events that have occurred in the
+genome sequence AND properly count the number of IS element insertion events that have occurred in the
 lineage leading to the sequenced genome?
 
 Three different cases are possible.
