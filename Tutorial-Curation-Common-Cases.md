@@ -61,7 +61,7 @@ Second, we sequenced a later genome (A–5 75000-generation Clone B). In the _br
 <figure><img src="images/Example_IS_plus_IS_mediated_deletion_JC_evidence.png" width="750"></figure>
 
 Notice how the **JC** connect the nucleotides before and after the boundaries of the **MC** to opposite
-sides of the IS\ _1_ element.
+sides of the IS<i>1</i> element.
 
 We would annotate this event with two lines in the GenomeDiff file:
 ```text
@@ -94,7 +94,7 @@ deletion between them (ones that look like _Intermediate 2_).
 >element insertion and the deletion happened as one event. In the second case it
 >will count three mutations. In both cases, it will count that there were two
 >new IS element insertions involved in those mutations. A further assumption of the
->second method is that we know the duplication size of the second IS\ _1_ insertion.
+>second method is that we know the duplication size of the second IS<i>_1_</i> insertion.
 
 
 ### Case 2:  First IS element insertion is on the right side of the deletion
