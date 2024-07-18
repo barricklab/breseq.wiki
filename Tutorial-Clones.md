@@ -1,6 +1,6 @@
 # Tutorial: Clonal Samples (Consensus Mode)
 
-This tutorial expands on the `test-drive`. You will analyze mutations in
+This tutorial expands on the [Test Drive](Test-Drive). You will analyze mutations in
 the genomes of multiple clones isolated from population Ara-3 of the
 Lenski long-term evolution experiment (LTEE). A complex mutation is
 present in these samples that was necessary for evolution of the aerobic
@@ -11,7 +11,7 @@ _gdtools_ utility command that can be used to compare and analyze
 mutations in an entire set of evolved genomes.
 
 > [!NOTE]
-> This tutorial was created for the EMBO Practical Course **Measuring
+> This tutorial was originally created for the EMBO Practical Course **Measuring
 > intra-species diversity using high-throughput sequencing** held 27–31
 > July 2015 in Oeiras, Portugal.
 
@@ -22,7 +22,7 @@ mutations in an entire set of evolved genomes.
 
 ## 1. Download data files
 
-First, create a directory called `tutorial_clonal`:
+First, create a directory called `tutorial_clonal` and navigate into it:
 
 ``` bash
 $ mkdir tutorial_clones
@@ -65,10 +65,14 @@ Download the FASTQ files for your chosen sample into your
 `tutorial_clones` directory.
 
 These particular clonal isolates were chosen to illustrate particular
-aspects of interpreting <span class="title-ref">breseq</span> output. If
+aspects of interpreting _breseq_ output. If
 you would like to investigate data corresponding to any of the 29
 sequenced genomes from this population described in [\[Blount2011\]]()
 check out [SRP004752](https://www.ebi.ac.uk/ena/data/view/SRP004752).
+
+[!WARN]
+> Be careful to download the reads in FASTQ format (circled link in this image). Do not use SRA format!
+> <figure><img src="images/ENA_correct_download_link.png" width="500"></figure>
 
 ## 2. Run _breseq_
 
