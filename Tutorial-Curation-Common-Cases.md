@@ -87,7 +87,8 @@ This latter method should be used if you have sequenced other genomes from the
 same population and found some that have both IS element insertions but not the
 deletion between them (ones that look like _Intermediate 2_).
 
->[!NOTE] While both of these will result in the same final genome sequence if
+>[!NOTE]
+>While both of these will result in the same final genome sequence if
 >you use them with `gdtools APPLY` There is a subtle difference in how _breseq_
 >will analyze the resulting files with `gdtools COUNT`. In the first case, with
 >two lines it will count two mutations, because it assumes that the second IS
