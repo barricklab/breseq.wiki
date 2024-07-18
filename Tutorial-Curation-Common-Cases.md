@@ -33,7 +33,7 @@ Three different cases are possible.
 ### Case 1: First IS element insertion is on the left side of the deletion
 
 This situation looks like this:
-<figure><img src="IS_plus_IS_mediated_deletion_right_side.png" width="750"></figure>
+<figure><img src="images/IS_plus_IS_mediated_deletion_right_side.png" width="750"></figure>
 
 The parentheses around Intermediate 2 indicate that this may be a short-lived
 intermediate. That is, the second IS element insertion and the deletion may
@@ -50,16 +50,16 @@ A–5 from the _E. coli_ LTEE.
 First, we sequence an earlier genome and see this IS element predicted in it:
 
 **MOB Mutation (A–5 50000-generation Clone REL11340**
-<figure><img src="Example_IS_plus_IS_mediated_deletion_initial_MOB.png" width="750"></figure>
+<figure><img src="images/Example_IS_plus_IS_mediated_deletion_initial_MOB.png" width="750"></figure>
 
 Second, we sequence the sample of interest. We don't see this IS element anymore:, instead we see the 
 tell-tale **MC** and matching **JC** unassigned evidence items.
 
 **Unassigned MC Evidence (A–5 75000-generation Clone B)**
-<figure><img src="Example_IS_plus_IS_mediated_deletion_MC_evidence.png" width="750"></figure>
+<figure><img src="images/Example_IS_plus_IS_mediated_deletion_MC_evidence.png" width="750"></figure>
 
 **Unassigned JC Evidence (A–5 75000-generation Clone B)**
-<figure><img src="Example_IS_plus_IS_mediated_deletion_JC_evidence.png" width="750"></figure>
+<figure><img src="images/Example_IS_plus_IS_mediated_deletion_JC_evidence.png" width="750"></figure>
 
 Notice how the **JC** connect the nucleotides before and after the boundaries of the **MC** to opposite
 sides of the IS\ _1_ element.
@@ -103,7 +103,7 @@ deletion between them (ones that look like _Intermediate 2_).
 What if the IS element insertion on the right had occurred first?
 
 The situation would look like this:
-<figure><img src="IS_plus_IS_mediated_deletion_right_side.png" width="750"></figure>
+<figure><img src="images/IS_plus_IS_mediated_deletion_right_side.png" width="750"></figure>
 
 We would annotate this event with two lines in the GenomeDiff file.
 ```text
@@ -111,7 +111,6 @@ MOB	1000	.	REL606	309386	IS1	-1	9
 DEL	1001	.	REL606	305569	3817	mediated=IS1	within=1000:1
 ```
 Here the DEL overlaps the first copy of the IS target site duplication.
-
 
 ### Case 3: No information about the first IS insertion
 
