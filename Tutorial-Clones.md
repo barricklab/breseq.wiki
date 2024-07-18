@@ -167,7 +167,7 @@ work a few examples.
 <details>
 <summary>Click for an example rrlA MC image</summary>
 <figure>
-<img src="images/ZDB83.rrlA.MC.png"/>
+<img src="images/ZDB83.rrlA.MC.png" width="797" />
 </figure>
 </details>
 
@@ -192,7 +192,7 @@ coverage at any unique segments.
 <details>
 <summary>Click for an example of an unassigned MC image of this kind</summary>
 <figure>
-<img src="images/ZDB83.ECB02816-ECB02836.MC.png" \>
+<img src="images/ZDB83.ECB02816-ECB02836.MC.png" width="1005" \>
 </figure>
 </details>
 
@@ -217,7 +217,7 @@ the ones that correspond to two sides of a transposable element
 (IS\*150\* copy).
 
 <figure>
-<img src="images/ZDB83.ECB02816-ECB02836.JC.png" />
+<img src="images/ZDB83.ECB02816-ECB02836.JC.png" width="1105" />
 </figure>
 </details>
 
@@ -247,7 +247,7 @@ Find the junction annotated as *rnk-citG* in the **Unassigned Junction**
 table. It should look something like this.
 
 <figure>
-<img src="images/ZDB83.rnk-citG.JC.png" \>
+<img src="images/ZDB83.rnk-citG.JC.png" width="991" \>
 </figure>
 
 What does this junction mean? What regions of the genome are juxtaposed
@@ -911,7 +911,7 @@ version with the full names substituted back in: [download
 Ara-3.tre](https://barricklab.org/release/breseq_tutorial/Ara-3.tre)
 
 <figure>
-<img src="images/Ara-3.tree.png" />
+<img src="images/Ara-3.tree.png" width="647" />
 </figure>
 
 As a further exercise, you can try constructing a tree using all of the
