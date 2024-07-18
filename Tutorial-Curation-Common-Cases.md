@@ -44,7 +44,7 @@ repaired genome.
 
 ### Example from the LTEE
 
-This example shows a concrete example of how we annotated one of these event that occurred in population
+Here's a concrete example of how we annotated one of these event that occurred in population
 A–5 from the _E. coli_ LTEE.
 
 First, we sequence an earlier genome and see this IS element predicted in it:
