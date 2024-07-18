@@ -70,7 +70,7 @@ you would like to investigate data corresponding to any of the 29
 sequenced genomes from this population described in [\[Blount2011\]]()
 check out [SRP004752](https://www.ebi.ac.uk/ena/data/view/SRP004752).
 
-[!WARN]
+>[!WARNING]
 > Be careful to download the reads in FASTQ format (circled link in this image). Do not use SRA format!
 > <figure><img src="images/ENA_correct_download_link.png" width="500"></figure>
 
