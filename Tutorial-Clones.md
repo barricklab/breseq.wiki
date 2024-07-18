@@ -136,7 +136,9 @@ Consider these questions:
 
 <details>
   <summary>Click for an example of an IS-mediated MC evidence item</summary>
-![](images/ZDB83.waaT.IS-mediated-deletion.png)
+<figure>
+<img src="images/ZDB83.waaT.IS-mediated-deletion.png" />
+</figure>
 </details>
 
 <details>
@@ -164,7 +166,9 @@ work a few examples.
 
 <details>
 <summary>Click for an example rrlA MC image</summary>
-![](images/ZDB83.rrlA.MC.png)
+<figure>
+<img src="images/ZDB83.rrlA.MC.png"/>
+</figure>
 </details>
 
 <details>
@@ -187,7 +191,9 @@ coverage at any unique segments.
 
 <details>
 <summary>Click for an example of an unassigned MC image of this kind</summary>
-![](images/ZDB83.ECB02816-ECB02836.MC.png)
+<figure>
+<img src="images/ZDB83.ECB02816-ECB02836.MC.png" \>
+</figure>
 </details>
 
 <details>
@@ -210,7 +216,9 @@ In this case, these two JC evidence items in the unassigned table are
 the ones that correspond to two sides of a transposable element
 (IS\*150\* copy).
 
-![](images/ZDB83.ECB02816-ECB02836.JC.png)
+<figure>
+<img src="images/ZDB83.ECB02816-ECB02836.JC.png" />
+</figure>
 </details>
 
 > [!NOTE]
@@ -238,7 +246,9 @@ what is actually happening in your results!
 Find the junction annotated as *rnk-citG* in the **Unassigned Junction**
 table. It should look something like this.
 
-![](images/ZDB83.rnk-citG.JC.png)
+<figure>
+<img src="images/ZDB83.rnk-citG.JC.png" \>
+</figure>
 
 What does this junction mean? What regions of the genome are juxtaposed
 in a way that they were not in the reference genome?
@@ -900,7 +910,9 @@ isn't terribly useful for the way we have named the files. Here's a
 version with the full names substituted back in: [download
 Ara-3.tre](https://barricklab.org/release/breseq_tutorial/Ara-3.tre)
 
-![](images/Ara-3.tree.png)
+<figure>
+<img src="images/Ara-3.tree.png" />
+</figure>
 
 As a further exercise, you can try constructing a tree using all of the
 genomes from this population.
