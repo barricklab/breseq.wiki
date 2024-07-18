@@ -132,7 +132,11 @@ we do not need to delete the nine duplicated target site bases (they are never a
 
 ## Gene conversions of rRNA operons or other repeats
 
+To be added!
+
 ## Duplications/Amplifications
+
+To be added!
 
 [Back to the Main Curation Tutorial Page](Tutorial-Curation)
 
