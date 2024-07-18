@@ -47,12 +47,12 @@ repaired genome.
 Here's a concrete example of how we annotated one of these event that occurred in population
 A–5 from the _E. coli_ LTEE.
 
-First, we sequenced an earlier genome (A–5 50000-generation Clone REL11340) and see this IS element predicted by _breseq_:
+First, we sequenced an earlier genome (A–5 50000-generation Clone REL11340) and see this IS element insertion predicted by _breseq_:
 
 **MOB Mutation (A–5 50000-generation Clone REL11340)**
 <figure><img src="images/Example_IS_plus_IS_mediated_deletion_initial_MOB.png" width="750"></figure>
 
-Second, we sequenced a later genome (A–5 75000-generation Clone B). In the _breseq_ results, we don't see this IS element anymore. Instead, we see the **MC** and matching **JC** unassigned evidence items indicative of an IS element insertion followed by an IS-mediated deletion.
+Second, we sequenced a later genome (A–5 75000-generation Clone B). In the _breseq_ results, we don't see the IS element insertion anymore. Instead, we see the **MC** and matching **JC** unassigned evidence items indicative of an IS element insertion followed by an IS-mediated deletion.
 
 **Unassigned MC Evidence (A–5 75000-generation Clone B)**
 <figure><img src="images/Example_IS_plus_IS_mediated_deletion_MC_evidence.png" width="750"></figure>
