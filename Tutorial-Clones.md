@@ -137,7 +137,7 @@ Consider these questions:
 <details>
   <summary>Click for an example of an IS-mediated MC evidence item</summary>
 <figure>
-<img src="images/ZDB83.waaT.IS-mediated-deletion.png" />
+<img src="images/ZDB83.waaT.IS-mediated-deletion.png" width="989" />
 </figure>
 </details>
 
