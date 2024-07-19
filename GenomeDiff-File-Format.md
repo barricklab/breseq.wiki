@@ -464,6 +464,12 @@ _breseq_.
     inferred based on phylogeny. It will not be applied when
     generating the mutated genome.
 
+-   **apply_size_adjust**=*\<int32\>*
+
+    When applying the mutation change its size by this number. Usually used for DEL mutations
+    and complicated cases. See the [Common Curation Cases](Tutorial-Curation-Common-Cases)
+    tutorial for an example.
+
 ## Evidence Types
 
 ### RA: Read alignment evidence
