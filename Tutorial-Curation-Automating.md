@@ -151,5 +151,36 @@ brefito predict-mutations-breseq-mutants --config BRESEQ_OPTIONS="-l 80"
 >[!NOTE]
 > `predict-mutations-breseq` and some other workflows that use reference sequences in the `references` directory by default can be switched over to using other directories of reference files with this `predict-mutations-breseq-*` syntax. Here `*` is `mutants`, but you could create your own directory called whatever and substitute it here.
 
+## Other _brefito_ Functions
+
+### BLAST searches against the reference files
+
+Repeat or near-repeat sequences in your reference genome can make interpreting certain parts of the _breseq_ output difficult (such as **JC** evidence items) when a sequence matches multiple places in the genome.
+
+```
+brefito search-blast CACCAAAACGTGCCGAGATGATCCTGTAACCATCATCAGTTGTGAAGTAGTGATTCACGACTTCAAGGCGCTTTTCAAAAGGGTATTTTGGCTTTGACATATTAGGGGCTATTCCATTTCATCGTCCAACAAAATGGGTGCAGTAC A-1_75K_clone_A
+```
+
+This creates a long HTML BLAST output file output file ending in `*.html` and a short tabular BLAST output file ending in `*.tsv` inside of the `blast-references` directory. The output of the short tabular file is also output directly so you can look at that immediately.
+
+Instead of providing a DNA sequence at the command line, you can replace that argument with the path to a FASTA file:
+```
+brefito search-blast input.fasta A-1_75K_clone_A
+```
+
+The contents of the file `input.fasta` should be in FASTA format. So, it should look something like this:
+```test
+>input
+CACCAAAACGTGCCGAGATGATCCTGTAACCATCATCAGTTGTGAAGTAGTGATTCACGA
+CTTCAAGGCGCTTTTCAAAAGGGTATTTTGGCTTTGACATATTAGGGGCTATTCCATTTC
+ATCGTCCAACAAAATGGGTGCAGTAC
+```
+You can include multiple sequences in this FASTA file.
+
+You can also use the workflow `search-blast-mutants` to BLAST against one of the mutant genomes you generated versus the default of using the references.
+
+>[!WARNING]
+>If you leave off the last sample argument (`A-1_75K_clone_A` in the examples above) _brefito_ will perform individual BLAST runs against ALL of your reference sequences. Usually this will be redundant if they all have the same references! If you do want to BLAST against multiple references, but only specific ones, you can continue the command line by adding additional sample names (e.g., `A-1_75K_clone_B`)
+
 **Next:** [Common curation cases](Tutorial-Curation-Common-Cases)
 
