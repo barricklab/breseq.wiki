@@ -1,9 +1,11 @@
-This tutorial illustrates some additional advanced curation topics through analyzing
-genomes of _E. coli_ from the long-term evolution experiment (LTEE). 
+[Back to the Main Curation Tutorial Page](Tutorial-Curation)
 
-The long duration of this study and the large number of genomes that have been sequenced 
-from it lead to some rare (and more challenging) cases occasionally cropping up. Because 
-of this, we have created some scripts that help us curate these genomes.
+This tutorial illustrates some advanced curation topics through analyzing
+genomes from the [_E. coli_ Long-Term Evolution Experiment (LTEE)](https://the-ltee.org/). 
+
+The long duration of this experiment and the large number of genomes that have been sequenced 
+from it lead to some rare (and more challenging) cases occasionally cropping up dur to how many
+mutations have accumulated. Because of this, we have created some extra utilites to help us curate these genomes.
 
 ## Clone and set up the LTEE-Ecoli repository
 
@@ -14,18 +16,18 @@ git clone https://github.com/barricklab/LTEE-Ecoli.git
 ``` 
 
 Now create the `ltee-ecoli` Conda environment from the included `environment.yml` file.
-```
+```bash
 cd LTEE-Ecoli
 mamba create -f environment.yml
 ```
 
 >[!NOTE]
->The LTEE-Ecoli repository uses specific versions of _breseq_ to ensure compatibility
->with the GenomeDiff format and _gdtools_ utility commands.
+>The LTEE-Ecoli repository uses a specific version of _breseq_ (often not the newest one)
+> to ensure compatibility between GenomeDiff files and _gdtools_ utility commands.
 
 In this tutorial, we will run the LTEE-Ecoli script from where they reside in the
 `LTEE-Ecoli/bin` directory by including their relative paths on the command-line. 
-You could add this location to your $PATH if you want to run them by name.
+You could add this location to your `$PATH` if you want to run them by name.
 
 ## Copy input GenomeDiff files
 
@@ -44,9 +46,10 @@ mkdir 01_breseq_initial_gd
 ``` 
 
 Guess what you put here? Correct! The GenomeDiff files directly output by your _breseq_ 
-runs of new sample. Let's say that is under `my/brefito/run/breseq-references/gd`. 
-Then you could use this command:
-```
+runs of new sample. Let's say those are located under `my/brefito/run/breseq-references/gd`.
+ 
+Then you could use this command to copy them here:
+```bash
 cp my/brefito/run/breseq-references/gd/*.gd 01_breseq_initial_gd
 ```
 
@@ -54,20 +57,20 @@ You should also copy over some already curated GenomdDiff files from the same LT
 You can find these in the main repository folder `LTEE-clone-curated`.
 
 You could copy over all of the ones from population A-5 this way:
-```
+```bash
 cp ../LTEE-clone-curated/A-5*.gd 01_breseq_initial_gd
 ```
 
 >[!NOTE]
 > You might want to only copy over a subset of them that is spread over generations at first, 
-> because the pipeline will take longer the more you use.
+> because the pipeline will take longer the more you use, but for final curation you should use them all.
 
 ## Initialize the curation directory
 
 
 Run this LTEE-Ecoli command from your curation directory with the `ltee-ecoli` Conda environment activated.
 
-```
+```bash
 ../bin/population.sh init
 ```
 
@@ -78,9 +81,10 @@ of your GenomeDiff files in them. We are going to edit these to do our annotatio
 ## Edit the header GenomeDiff files
 
 Now edit the newly created `00_header` files for your genomes so they have additional metadata, 
-such as `TREATMENT`, `TIME`, `POPULATION`, `CLONE`, AND , `MUTATOR_STATUS`.
+such as `TREATMENT`, `TIME`, `POPULATION`, `CLONE`, and `MUTATOR_STATUS`.
 
-```
+Here's an example you can work from:
+```text
 #=GENOME_DIFF	1.0
 #=TITLE	Ara-5_10000gen_4540A
 #=AUTHOR	<yourname>
@@ -97,9 +101,9 @@ such as `TREATMENT`, `TIME`, `POPULATION`, `CLONE`, AND , `MUTATOR_STATUS`.
 
 ## Test your curation
 
-Now run the main population pipeline.
+Now run the main LTEE-Ecoli population analysis pipeline.
 
-```
+```bash
 ../bin/population.sh
 ```
 
@@ -109,7 +113,7 @@ The ones that are most immediately useful are these:
 - `04_final_normalized_gd` - contains the GenomeDiff files that are fully curated. Use these
  with `gdtools APPLY` to test your curation. Once they look complete, use them for your analyses.
 - `compare_normalized.html` - the HTML output of `gdtools COMPARE` on the fully curated GenomeDiffs.
-- `07_phylogeny/tree.rerooted.tre` - Newick format phylogenetic tree that can be loaded in programs
+- `07_phylogeny/tree.rerooted.tre` - Newick format phylogenetic tree that can be viewed in programs
 like [https://github.com/rambaut/figtree/releases](FigTree).
 
 Most of the rest of the files are related to different ways of counting or not counting mutations.
@@ -130,20 +134,10 @@ Most of the rest of the files are related to different ways of counting or not c
 > For the LTEE, we use a masking file that asks what regions of the genome
 > one would be able to call mutations in with 36-bp reads (the shortest in any dataset).
 
-Sometimes it can be hard to tell if
-
 ## Edit the curate add and remove GenomeDiff files
 
 Based on looking at unassigned evidence in your _breseq_ results, you will add mutations 
-to the GenomeDiff file, as described in the rest of this tutorial.
-
-Sometimes you will divide up a mutation predicted by _breseq_ into several mutations that 
-happen one after another such that, in the end, they create the same final change to the genome.
-
-Other times _breseq_ might have a false-positive prediction of a mutation.
-
-These are the cases when you will need to copy a mutation line from your original GenomeDiff file
-to the one with the same name in `02_curate_remove`.
+to the `02_curate_add` GenomeDiff file, as described in the rest of this tutorial. Sometimes you will divide up a mutation predicted by _breseq_ into several mutations that happen one after another such that, in the end, they create the same final change to the genome. Other times _breseq_ might have a false-positive prediction of a mutation. These are the cases when you will need to copy a mutation line from your original GenomeDiff file to the one with the same name in `02_curate_remove`.
 
 The `compare_normalized.html` file is great for finding when later genomes have mutations that
 hide earlier mutations or that are described in a different way. If you entered `TIME` and `CLONE`
