@@ -12,3 +12,4 @@ We'll examine resequencing data from clonal isolates that have evolved for 75,00
 1. [Exploring aligned reads](Tutorial-Curation-Exploring-Aligned-Reads)
 1. [Automating the curation cycle using _brefito_](Tutorial-Curation-Automating)
 1. [Common curation cases](Tutorial-Curation-Common-Cases)
+1. [Curating _E. coli_ LTEE genomes](Tutorial-Curation-Ecoli-LTEE)
