@@ -156,7 +156,7 @@ sequencing data (for example with `breseq BAM2COV`, `breseq BAM2ALN`, or IGV).
 
 Copy the files from `04_final_normalized_gd` back to where you ran _brefito_ into the 
 `genome-diffs` folder in your main directory there. Now you can use _brefito_ to automate
-checking your annotations using `gdtools APPLY` and re-running _breseq__ against the mutant genomes.
+checking your annotations using `gdtools APPLY` and re-running _breseq_ against the mutant genomes.
 
 You might get tired of copying over the annotated GenomeDiff files after every cycle of curation.
 You could create links (`ln -s`) from files you are curating in the _brefito_ `genome-diffs` folder 
