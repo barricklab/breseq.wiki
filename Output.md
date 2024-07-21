@@ -48,7 +48,7 @@ Position in the reference sequence of the mutation. Generally this is
 where the mutation begins when the mutation affects a range of
 positions.
 
-`mutation`\  
+`mutation`\
 Description of the mutation. Typically describes how nucleotides are
 added, substituted, or deleted. May also refer to a mobile element in
 the genome and how it is inserted at the specified position.
@@ -64,8 +64,8 @@ signs indicate whether the mutation is oriented upstream or downstream
 with respect to each of these genes.
 
 `gene`\
-Gene or genes affected by the mutation. May be a single gene, an
-intergenic region (gene1/gene2), a range that covers several genes
+Gene or genes affected by the mutation. May be a single gene, multiple overlapping genes
+(gene1|gene2), an intergenic region (gene1/gene2), or a range that covers several genes
 (gene1–geneN). Brackets around a \[gene\] in a range mean that the
 mutation begins or ends within that gene.
 
