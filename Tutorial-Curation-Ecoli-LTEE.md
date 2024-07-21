@@ -67,7 +67,6 @@ cp ../LTEE-clone-curated/A-5*.gd 01_breseq_initial_gd
 
 ## Initialize the curation directory
 
-
 Run this LTEE-Ecoli command from your curation directory with the `ltee-ecoli` Conda environment activated.
 
 ```bash
@@ -76,7 +75,6 @@ Run this LTEE-Ecoli command from your curation directory with the `ltee-ecoli` C
 
 This generates new directories (`00_header`, `02_curate_add`, `02_curate_remove`) with empty copies 
 of your GenomeDiff files in them. We are going to edit these to do our annotation!
-
 
 ## Edit the header GenomeDiff files
 
@@ -98,10 +96,11 @@ Here's an example you can work from:
 #=READSEQ	ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR258/001/SRR2589061/SRR2589061_2.fastq.gz
 ```
 
+## Checking your curation of an LTEE population
 
-## Test your curation
+We are going to use a script that can help you validate your curation with some specific additions/settings for working with LTEE populations.
 
-Now run the main LTEE-Ecoli population analysis pipeline.
+First, let's run the population curation helper script before you get started doing any manual curation:
 
 ```bash
 ../bin/population.sh
@@ -151,6 +150,12 @@ and need to be marked with `deleted=1`, mutations that
 were otherwise modified and need to be broken down into their constituent parts, and sometimes
 mutations that were just missed by _breseq_ and can be found upon further examination of the
 sequencing data (for example with `breseq BAM2COV`, `breseq BAM2ALN`, or IGV).
+
+Inescapably, you'll introduce some typos and other inconsistencies into your `02_curate_add` and `02_curate_remvoe` GenomeDiff files as you edit them that cause them to fail validation. You can quickly check for formatting problems in all of the file you are editing using this command:
+
+```bash
+gdtools VALIDATE 02*/*.gd
+```
 
 ## Test your curation!
 
