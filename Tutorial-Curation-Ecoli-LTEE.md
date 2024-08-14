@@ -31,16 +31,18 @@ You could add this location to your `$PATH` if you want to run them by name.
 
 ## Copy input GenomeDiff files
 
-Create a `curation` directory inside of the main repository directory for all of your
+Create a "curation directory" inside of the main repository directory for all of your
 in-progress work. (It's also fine to create this anywhere else. Just, in that case, be
 sure you are giving the full path to the script when running them.)
 
+You MUST name your "curation directory" in the format `Ara+*` or `Ara-*` (for example, `Ara-3`). This lets the pipeline determine the correct ancestor genome to use.
+
 ```bash
-mkdir curation
-cd curation
+mkdir Ara-3
+cd Ara-3
 ``` 
 
-Now, create a folder called `01_breseq_initial_gd` within the `curation directory`:
+Now, create a folder called `01_breseq_initial_gd` within the "curation directory" (`Ara-3` in the example):
 ```bash
 mkdir 01_breseq_initial_gd
 ``` 
