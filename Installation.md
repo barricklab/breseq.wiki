@@ -2,6 +2,8 @@ _breseq_ is a command line tool implemented in C++ and base R. It is compatible 
 
 If you are not comfortable with running commands in a terminal, it is also possible to install and use _breseq_ on the web-based [Galaxy platform](https://usegalaxy.org) (See [Installing on Galaxy](#installing-on-galaxy)).
 
+If you have limited local compute resources, you can run _breseq_ using a cloud computing service (See [Running in the cloud using Modal](Running-in-the-cloud-using-modal-no-local-installation)).
+
 > [!NOTE]
 > If you are a developer (working on the _breseq_ source code, you'll want to head here to the [[Developer]] page to set up your _breseq_ install so that you can compile from the GitHub source code.
 
@@ -30,10 +32,10 @@ _breseq_ requires these software programs to be installed on your system:
 To install each dependency, visit the respective web pages linked above and follow the instructions for your platform. The executables for bowtie2 and `R` need to be in your environment's `$PATH` for _breseq_ to be able to find and use them.
 
 >[!NOTE]  
->Certain versions of bowtie2 have bugs and produce SAM output that can cause to crash. If you are using one of these versions you should get an error message when you run and it will exit.
+>A few older versions of bowtie2 have bugs and produce SAM output that can cause _breseq_ to crash. If you are using one of these versions you should get an error message when you run and it will exit.
 
 >[!WARNING]  
->The output of _breseq_ may vary (usually only slightly) depending on your version of bowtie2. When reporting results in a publication you should always state the version of AND the version of that you used to ensure reproducibility! The current recommended bowtie2 version is shown in a warning at the beginning of a run if you are using a different one.
+>The output of _breseq_ may vary (usually only slightly) depending on your version of bowtie2. When reporting results in a publication you should always state the version of _breseq_ AND the version of bowtie2 that you used to ensure reproducibility! The current recommended bowtie2 version is shown in a warning at the beginning of a run if you are using a different one.
 
 ## DIY Method 1. Binary Download
 
@@ -170,6 +172,10 @@ planemo serve
 >In either case, you need to go to the settings of your Galaxy install and choose to "Whitelist" so that it can return HTML output to the web browser. 
 >[<img src="images/galaxy_select_whitelist.png" width="300" alt="image" />](_images/galaxy_select_whitelist.png) 
 >[<img src="images/galaxy_select_breseq.png" width="300" alt="image" />](_images/galaxy_select_breseq.png)
+
+# Running in the cloud using Modal (no local installation)
+
+User ([@tdsone](https://github.com/tdsone)) has contributed these [detailed instructions](https://github.com/tdsone/breseq-on-modal) for running _breseq_ using the [Modal cloud computing service](https://modal.com/). This method can be helpful if you don't have access to enough local computing power or don't want to manage the _breseq_ install. You'll still need some command-line know-how.
 
 # Troubleshooting installation
 
