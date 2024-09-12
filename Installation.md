@@ -175,7 +175,7 @@ planemo serve
 
 # Running in the cloud using Modal
 
-User ([@tdsone](https://github.com/tdsone)) has contributed these [detailed instructions](https://github.com/tdsone/breseq-on-modal) for running _breseq_ using the [Modal cloud computing service](https://modal.com/). This method can be helpful if you don't have access to enough local computing power or don't want to manage the _breseq_ install. You'll still need some command-line know-how.
+User ([@tdsone](https://github.com/tdsone)) contributed these [detailed instructions](https://github.com/tdsone/breseq-on-modal) for running _breseq_ using the [Modal](https://modal.com/) cloud computing service. This setup can be helpful if you don't have access to enough local computing power for your _breseq_ runs or don't want to manage the _breseq_ install. You'll still need some command-line know-how.
 
 # Troubleshooting installation
 
