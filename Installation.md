@@ -2,7 +2,7 @@ _breseq_ is a command line tool implemented in C++ and base R. It is compatible 
 
 If you are not comfortable with running commands in a terminal, it is also possible to install and use _breseq_ on the web-based [Galaxy platform](https://usegalaxy.org) (See [Installing on Galaxy](#installing-on-galaxy)).
 
-If you have limited local compute resources, you can run _breseq_ using a cloud computing service (See [Running in the cloud using Modal](Running-in-the-cloud-using-modal-no-local-installation)).
+If you have limited local compute resources, you can run _breseq_ using a cloud computing service (See [Running in the cloud using Modal](#running-in-the-cloud-using-modal)).
 
 > [!NOTE]
 > If you are a developer (working on the _breseq_ source code, you'll want to head here to the [[Developer]] page to set up your _breseq_ install so that you can compile from the GitHub source code.
@@ -173,7 +173,7 @@ planemo serve
 >[<img src="images/galaxy_select_whitelist.png" width="300" alt="image" />](_images/galaxy_select_whitelist.png) 
 >[<img src="images/galaxy_select_breseq.png" width="300" alt="image" />](_images/galaxy_select_breseq.png)
 
-# Running in the cloud using Modal (no local installation)
+# Running in the cloud using Modal
 
 User ([@tdsone](https://github.com/tdsone)) has contributed these [detailed instructions](https://github.com/tdsone/breseq-on-modal) for running _breseq_ using the [Modal cloud computing service](https://modal.com/). This method can be helpful if you don't have access to enough local computing power or don't want to manage the _breseq_ install. You'll still need some command-line know-how.
 
