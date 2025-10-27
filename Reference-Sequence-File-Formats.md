@@ -216,15 +216,6 @@ adding IS element annotations. You can accomplish this using these steps:
 > If you don't have a FASTA version of your reference, you can generate
 > one using `breseq CONVERT-REFERENCE`.
 
-
-> [!WARNING]
-> The current version of ISEScan and its dependencies installed through
-> Conda crashes on MacOSX due to a problem with FragGeneScan. If you
-> really want to get it running on a Mac, you can install ISEScan via
-> Conda and then install this fixed version inside of the same
-> environment: [FragGeneScan with bug
-> fix](https://github.com/barricklab/FragGeneScan).
-
 2.  Merge these predictions into your reference file using
     `` `breseq CONVERT-REFERENCE ``.
 
