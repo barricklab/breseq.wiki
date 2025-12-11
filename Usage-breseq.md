@@ -41,7 +41,7 @@ Number of processors to use in multithreaded steps (DEFAULT=1).
 
 Do not predict new sequence junctions.
 
-`-p, --predict-polymorphisms`
+`-p, --polymorphism-prediction`
 
 Predict polymorphic mutations. Add this option when you are analyzing mixed population (metagenomic) samples.
 
