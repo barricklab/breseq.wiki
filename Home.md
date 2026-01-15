@@ -1,4 +1,4 @@
-Welcome to the _breseq_ wiki!
+Welcome to the _breseq_ user manual!
 
 Quick Start
 * [[Installation]]
