@@ -291,10 +291,11 @@ and the minimum-overlap score on the next line.
 Description of the effects of this change on each side of the junction.
 The format of these columns is the same as in `mutation-display`.
 
-Explanation of New Junction Orientations
+**Explanation of New Junction Orientations**
 
 <figure>
 <img src="images/jc_side_explanation.png" width="450" />
+ <figcaption>Credit: Jeff Barrick with additions by Emily Layton</figcaption>
 </figure>
 
 In the HTML output, equals signs next to the coordinates indicate how
