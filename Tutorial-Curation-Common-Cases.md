@@ -69,23 +69,24 @@ MOB	1000	.	REL606	305569	IS1	-1	9
 DEL	1001	.	REL606	305569	3817	mediated=IS1	within=1000:2
 ```
 
-There's an advanced GenomeDiff tag being used here: `within`. The syntax for this is `mutation_id:copy`. 
+There's an advanced GenomeDiff tag being used here: `within`. The syntax for this is `within=mutation_id:copy`. It is separated from the rest of the line by a tab.
 
-The `within` tag is necessary because  `gdtools APPLY` will first add the IS1 element insertion with a nine-base pair duplication.
-After this, there are two different places that have the coordinates 305569-305578 in the genome that is being constructed, one before and
-one after the new IS1 element insertion. We need the deletion to begin within the second of
-these coordinates.
+The `within` information is necessary because  `gdtools APPLY` will first add the IS<i>1</i> element insertion with a nine-base pair duplication. After this, there are two different places that have the original coordinates 305569-305578 in the genome that is being constructed, one before and one after the new IS1 element insertion. We need the deletion to begin within the second of these coordinates so it is after the IS element and removes the newly duplicated bases.
 
 Alternately, you can annotate the mutations in this way:
 ```text
 MOB	1000	.	REL606	305569	IS1	-1	9
-MOB	1001	.	REL606	309386	IS1	-1	9
-DEL	1002	.	REL606	305569	3817	between=IS1	within=1000:2
+MOB	1001	.	REL606	309386	IS1	-1	9	before=1002
+DEL	1002	.	REL606	305569	3826	between=IS1	within=1000:2	apply_size_adjust=-9
 ```
 
 This latter method should be used if you have sequenced other genomes from the
 same population and found some that have both IS element insertions but not the
 deletion between them (ones that look like _Intermediate 2_).
+
+There's a *lot* going on here, which is why you'd normally do the simpler method above if possible.
+
+First, we added the `before=1002` tag to make sure the second **MOB** occurs before the deletion, because we need to remove the IS element and its left-side target site duplication with the deletion. (These tags have the syntax `before=mutation_id`). Second, the size of the **DEL** is increased by nine base pairs (3817 + 9 = 3826). This allows the **DEL** to include the size of the second **MOB** when it is being applied (because its start is before where that inserts and its end is after where it inserts). Third, we use a special `apply_size_adjust=-9` tag to decrease the size of the deletion by the size of the target site duplication of the second **MOB**. (These tags have the syntax `apply_size_adjust=offset`.) This makes it so we don't delete the second copy of the target site deletion, because those bases (309386-309396) are preserved. We can't do this by decreasing the size of the **DEL** because then it would completely contain and delete the second **MOB**.
 
 >[!NOTE]
 >While both of these will result in the same final genome sequence if
@@ -97,7 +98,6 @@ deletion between them (ones that look like _Intermediate 2_).
 >new IS element insertions involved in those mutations. A further assumption of the
 >second method is that we know the duplication size of the second IS<i>_1_</i> insertion.
 
-
 ### Case 2:  First IS element insertion is on the right side of the deletion
 
 What if the IS element insertion on the right had occurred first?
@@ -108,7 +108,7 @@ The situation would look like this:
 We would annotate this event with two lines in the GenomeDiff file.
 ```text
 MOB	1000	.	REL606	309386	IS1	-1	9
-DEL	1001	.	REL606	305569	3817	mediated=IS1	within=1000:1
+DEL	1001	.	REL606	305578	3817	mediated=IS1	within=1000:1
 ```
 Here the DEL overlaps the first copy of the IS target site duplication.
 
@@ -138,5 +138,4 @@ To be added!
 
 To be added!
 
-[Back to the Main Curation Tutorial Page](Tutorial-Curation)
-
+**Next:** [Common curation cases](Tutorial-Curation-Ecoli-LTEE)

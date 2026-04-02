@@ -1,4 +1,4 @@
-Welcome to the _breseq_ wiki!
+Welcome to the _breseq_ user manual!
 
 Quick Start
 * [[Installation]]
@@ -9,10 +9,10 @@ More Options
 * [Usage: _gdtools_](Usage-gdtools)
 
 More Information
-* [GenomeDiff File Format](GenomeDiff-File-Format)
 * [Reference Sequence File Formats](Reference-Sequence-File-Formats)
 * [[Output]]
 * [[Methods]]
+* [GenomeDiff File Format](GenomeDiff-File-Format)
 * [[Bibliography]]
 * [[FAQ]]
 

@@ -446,9 +446,9 @@ _breseq_.
     happening within the INS bases that are inserted, so that it can
     change those new bases. This coordinate is local to the new bases,
     so an \<insert_position> of 1 refers to the first inserted base.
-    In this case the main *\<position>* of the mutation must be the
+    In this case, the main *\<position>* of the mutation must be the
     same as the *\<position> of the INS that it is within.
-    If*\<mutation_id>\* refers to a MOB with no *\<copy_index>*, then
+    If *\<mutation_id>\* refers to a MOB with no *\<copy_index>*, then
     the mutation is placed within the newly inserted sequence of the
     mobile element with the position of the mutation interpreted as
     happening on the new genome after the MOB bases are inserted. If
@@ -463,6 +463,12 @@ _breseq_.
     region. Annotation of this mutation in the given genome was
     inferred based on phylogeny. It will not be applied when
     generating the mutated genome.
+
+-   **apply_size_adjust**=*\<int32\>*
+
+    When applying the mutation change its size by this number. Usually used for DEL mutations
+    and complicated cases. See the [Common Curation Cases](Tutorial-Curation-Common-Cases)
+    tutorial for an example.
 
 ## Evidence Types
 

@@ -23,7 +23,7 @@ Each loaded sequence is assigned a `SEQ_ID` as explained below.
 Sequences and their annotations can be input in different files as long
 as the `SEQ_ID` matches between files.
 
-> [!NOTE]]
+> [!NOTE]
 > During a run, _breseq_ merges and converts all input reference
 > sequences into one annotated reference file that is output as
 > `data/reference.gff3`. If you are having trouble interpreting how
@@ -186,12 +186,24 @@ semicolon-delimited list of attributes at the end of the feature line
 line. Additionally, pseudogenes are reassigned a different feature type
 of `fCDS`.
 
+# Adding Gene Annotations
+
+If you are working with a genome that you assembled yourself as your reference sequence (a FASTA file), 
+you'll definitely want to annotate the locations of genes so that you can understand the context of 
+mutations found by _breseq_! There are many different annotation programs out there. 
+Some of these require quite a bit of work to install and extremely large data downloads.
+
+For most cases, we recommend using [Prokka](https://github.com/tseemann/prokka) to annotate your genome.
+It is easy to install, runs quickly, and annotates most RNA and protein genes.
+
 # Adding IS Element Annotations
 
-Many sequence files don't have IS elements annotated. To have
-_breseq_ automatically predict IS elements as single events versus
+Many sequence files in databases don't have IS elements (simple bacterial transposons) annotated. Yet, these sequences
+are very important for bacterial evolution and cause many mutations. Prokka and other genome annotation pipelines annotate transposase genes, but not the start and end locations of IS elements (the chunks of DNA that they move), which are determined by their inverted repeats. They also don't classify IS elements into families.
+
+To have _breseq_ automatically predict IS elements as single events versus
 two JC evidence items that you have to figure out, we highly recommend
-adding these annotations. You can accomplish it using these steps:
+adding IS element annotations. You can accomplish this using these steps:
 
 1.  Install and run [ISEScan](https://github.com/xiezhq/ISEScan) to
     generate a CSV file of IS predictions.
@@ -200,18 +212,9 @@ adding these annotations. You can accomplish it using these steps:
 > isescan.py --nthread 4 --seqfile reference.fasta --output output
 > ```
 
-> [!NOTE]
+> \[!NOTE]
 > If you don't have a FASTA version of your reference, you can generate
 > one using `breseq CONVERT-REFERENCE`.
-
-
-> [!NOTE]
-> The current version of ISEScan and its dependencies installed through
-> Conda crashes on MacOSX due to a problem with FragGeneScan. If you
-> really want to get it running on a Mac, you can install ISEScan via
-> Conda and then install this fixed version inside of the same
-> environment: [FragGeneScan with bug
-> fix](https://github.com/barricklab/FragGeneScan).
 
 2.  Merge these predictions into your reference file using
     `` `breseq CONVERT-REFERENCE ``.
