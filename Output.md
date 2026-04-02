@@ -294,7 +294,7 @@ The format of these columns is the same as in `mutation-display`.
 **Explanation of New Junction Orientations**
 
 <figure>
-<img src="images/jc_side_explanation.png" width="450" />
+<img src="images/jc_side_explanation.png" width="600" />
 </figure>
 
 *Figure Credit: Jeff Barrick with additions by Emily Layton*
