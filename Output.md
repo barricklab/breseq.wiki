@@ -296,6 +296,7 @@ The format of these columns is the same as in `mutation-display`.
 <figure>
 <img src="images/jc_side_explanation.png" width="450" />
 </figure>
+
 *Figure Credit: Jeff Barrick with additions by Emily Layton*
 
 In the HTML output, equals signs next to the coordinates indicate how
