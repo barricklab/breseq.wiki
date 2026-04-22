@@ -319,7 +319,7 @@ This image shows the page from clicking on the \* link for this
 junction. A partial alignment of reads to the new junction is shown.
 Notice the two joined pieces of the reference sequence at the top that
 they align to. This sequence is on the bottom strand of the reference if
-start is greater than end.
+start is greater than end. The end of the junction in yellow indicates that end maps to a repetitive region of the reference.
 
 <figure>
 <img src="images/jc_2.png" width="750" />
