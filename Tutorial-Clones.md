@@ -299,6 +299,7 @@ the genome):
 $ cd ZDB83_output
 $ breseq BAM2COV -a REL606:624500-630500
 ```
+Replace `REL606` with the header of the reference file, if it happens to be different from `REL606`.
 
 Here's an example of the corresponding output:
 
