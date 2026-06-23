@@ -25,7 +25,7 @@ In this tutorial, we will run the _brefito_ workflow that assists with checking 
 
 Create a "curation directory" on a volume where you will have enough free disk space for _breseq_runs.
 
-You MUST name your "curation directory" in the format `Ara+*` or `Ara-*` (for example, `Ara-3-curation`) or `MAE*`. This lets the pipeline determine the correct ancestor genome to use.
+You MUST name your "curation directory" so that it contains the population designation in the format `Ara+[1-6]` or `Ara-[1-6]` somewhere (for example, `Ara-3-curation` of `LTEE-curation-Ara+4`) or `MAE*`. These are case sensitive. The naming scheme makes it possible for the pipeline to determine the correct ancestor genome to use.
 
 ```bash
 mkdir Ara-3-curation
