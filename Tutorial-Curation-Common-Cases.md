@@ -17,7 +17,7 @@ element insertions nearby, resulting in a deletion that leaves behind one IS cop
 >[!NOTE]
 >You will only get clean predictions of IS element endpoints if they are annotated in
 >your reference genome. It is highly recommended that you do this! For more information, 
->see [Reference-Sequence-File-Formats](Reference Sequence File Formats).
+>see [Reference Sequence File Formats](Reference-Sequence-File-Formats).
 
 For these events, you will typically see three unassigned evidence items, two **JC**
 items that are between unique positions in the genome and opposite sides of the same

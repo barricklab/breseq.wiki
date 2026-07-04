@@ -3,7 +3,7 @@ COMMAND supplied. Only a small subset of these commands are described
 below. For a full list of _gdtools_ subcommands run it from the
 command line with no options.
 
-### gtools ANNOTATE (or gtools COMPARE)
+### gdtools ANNOTATE (or gdtools COMPARE)
 
 Usage:
 

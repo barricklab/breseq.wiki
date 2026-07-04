@@ -115,7 +115,7 @@ The ones that are most immediately useful are these:
  with `gdtools APPLY` to test your curation. Once they look complete, use them for your analyses.
 - `compare_normalized.html` - the HTML output of `gdtools COMPARE` on the fully curated GenomeDiffs.
 - `07_phylogeny/tree.rerooted.tre` - Newick format phylogenetic tree that can be viewed in programs
-like [https://github.com/rambaut/figtree/releases](FigTree).
+like [FigTree](https://github.com/rambaut/figtree/releases).
 
 Most of the rest of the files are related to different ways of counting or not counting mutations.
 

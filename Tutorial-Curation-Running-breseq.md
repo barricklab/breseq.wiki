@@ -41,7 +41,7 @@ If necessary, copy the `run/output` folder back to your local computer. You may 
 
 Open the `run/output/index.html` file in your favorite web browser.
 
-The [Output](output) page in the manual describes what you are seeing.
+The [Output](Output) page in the manual describes what you are seeing.
 
 Notice that there are "mutation predictions" in the table at the top and some "unassigned evidence" rows in tables lower down the page. Our goals for curation are to (1) eliminate the "unassigned evidence" predictions by converting them into fill "mutation predictions", (2) make sure that all of the mutation predictions are complete and entirely correct, and (3) look for some other evidence of mutations that _breseq_ can't directly detect and incorporate that information.
 

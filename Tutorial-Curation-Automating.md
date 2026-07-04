@@ -16,7 +16,7 @@ Since _brefito_ is actively updated (and we might even fix bugs while doing this
 
 To use _brefito_ you will specify a set of samples and the references files and read files that are associated with each sample. This is accomplished by creating a `data.csv` file in the main directory in which you will perform the analysis. For everything in this part of the tutorial we will be describing what you put inside this main directory.
 
-First, read the [_brefito_ overview][https://github.com/barricklab/brefito/wiki/Overview] to learn a bit about the main command and the format of the `data.csv` file. 
+First, read the [_brefito_ overview](https://github.com/barricklab/brefito/wiki/Overview) to learn a bit about the main command and the format of the `data.csv` file. 
 
 A simple template for this file would look like this:
 ```
