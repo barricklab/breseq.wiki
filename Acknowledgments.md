@@ -52,4 +52,6 @@ associated tutorial materials:
 1.  EMBO Practical Course **Measuring intra-species diversity using
     high-throughput sequencing** held 27–31 July 2015 in Oeiras,
     Portugal
+
+    <img src="images/oeiras_course.png" width="250" />
 1.  National Science Foundation (2020-2025) \[DEB-1951307 to J.E.B.\]
